@@ -8,7 +8,7 @@ import {library} from '../lib/library'
 const {saved=false} = Astro.props
 const courses = await library()
 const depts = [...new Set(courses.map(c => c.dept))].sort()
-const categories = [...new Set(courses.map(c => c.category))].sort().reverse()
+const categories = [...new Set(courses.flatMap(c => c.category))].sort().reverse()
 const title = saved ? 'Saved courses' : 'Course Notes'
 ---
 <Layout title={title}>
@@ -24,7 +24,7 @@ const title = saved ? 'Saved courses' : 'Course Notes'
   </section>
   <div class="toolbar">
     <div class="filters" role="group" aria-label="Department">
-      {['All courses', ...depts].map((d,i) => <button data-filter={i ? d : ''} aria-pressed={i===0}>{d}</button>)}
+      {['All courses', ...depts].map((d,i) => <button data-filter={i ? d : ''} aria-pressed={i===0} aria-label={d}>{i ? d : <>All<span> courses</span></>}</button>)}
     </div>
     <select aria-label="Elective category" id="category">
       <option value="">All electives</option>
@@ -38,14 +38,14 @@ const title = saved ? 'Saved courses' : 'Course Notes'
   <p class="sr" aria-live="polite" id="count"></p>
   <div class="catalog" data-saved={saved?'yes':'no'}>
     {courses.map(c => (
-      <article class="card" data-slug={c.slug} data-art={c.art} data-dept={c.dept} data-category={c.category} hidden={saved}>
+      <article class="card" data-slug={c.slug} data-art={c.art} data-dept={c.dept} data-category={c.category.join('|')} hidden={saved}>
         <Diagram kind={c.art}/>
         <span class="code">{c.code}</span>
         <Save course={c}/>
         <h2><a href={c.url}>{c.title}</a></h2>
         <div class="meta">
-          <span><Icon name="BookOpen" size={16}/>Course guide</span>
-          <span><Icon name="FileText" size={16}/>{c.notes.length} {c.notes.length===1?'note':'notes'}</span>
+          <span><Icon name="BookOpen" size={16}/>{c.syllabus ? 'Syllabus' : 'Course guide'}</span>
+          {c.notes.length ? <span><Icon name="FileText" size={16}/>{c.notes.length} {c.notes.length===1?'note':'notes'}</span> : <span>{c.syllabus}</span>}
         </div>
         <div class="hits" hidden></div>
       </article>

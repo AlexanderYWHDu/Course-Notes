@@ -30,7 +30,9 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分。art 可选 network、bell、tree、cube、sets、scatter。
 
-用 `category: Upper-level` 或 `category: Humanities & social sciences` 指定选修分类。图示另有 `art: perception` 可选。课程指南可参考 [PSYCH 1000](src/content/psych1000/guide.md)，注明学期、考核方式、选课建议和资料范围。ESE 4170 和 SDS 4010 仍为 AI 示例，替换后删掉相应文件的 `sample: true`，同步更新 `src/pages/about.astro`。
+用 `category: Upper-level` 或 `category: Humanities & social sciences` 指定选修分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。填写 `syllabus: Fall 2026` 这样的学期字段后，网站显示课程大纲入口，只有大纲的课程无需创建 notes 文件夹。
+
+笔记可用 `section` 分组，组内按 `order` 排序。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。ESE 4170 和 SDS 4010 仍为 AI 示例，替换后删掉相应文件的 `sample: true`，同步更新 `src/pages/about.astro`。
 
 **仓库公开。** draft 只隐藏网页和搜索条目，GitHub 仍能看到已提交的源文件。个人草稿可以放在已忽略的 `private/` 下。public 里的文件会全部发布。
 

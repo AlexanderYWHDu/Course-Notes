@@ -9,17 +9,19 @@ const common = z.object({
   sample: z.boolean().default(false),
   draft: z.boolean().default(false)
 })
+const category = z.enum(['Upper-level', 'Humanities & social sciences'])
 const guides = defineCollection({
   loader: glob({ base, pattern: '*/guide.md' }),
   schema: common.extend({
     code: z.string().regex(/^[A-Z]+ [0-9A-Z]+$/),
     summary: z.string(),
-    category: z.enum(['Upper-level', 'Humanities & social sciences']),
-    art: z.enum(['network','bell','tree','cube','sets','scatter','perception']).default('network')
+    category: z.union([category, z.array(category).min(1)]).transform(value => [value].flat()),
+    syllabus: z.string().optional(),
+    art: z.enum(['network','bell','tree','cube','sets','scatter','brain','plato','mind','language']).default('network')
   })
 })
 const notes = defineCollection({
   loader: glob({ base, pattern: '*/notes/*.md' }),
-  schema: common
+  schema: common.extend({ section: z.string().default('Lecture notes') })
 })
 export const collections = { guides, notes }

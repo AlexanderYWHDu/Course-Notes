@@ -30,13 +30,13 @@ function update() {
     const eligible = !savedOnly || !!card.querySelector('.save[aria-pressed=true]')
     if (eligible) available++
     const code = normalize(item?.code || card.querySelector('.code')!.textContent!)
-    const codeSearch = /^[a-z]+\d+$/i.test(terms.join('')) || /^\d{3,}$/.test(terms.join(''))
+    const codeSearch = /^(?:[a-z]+)?\d{3,}$/i.test(terms.join('')) && cards.some(c => normalize(c.querySelector('.code')!.textContent!).includes(terms.join('')))
     const base = codeSearch ? code : normalize(item?.text || (code + ' ' + card.querySelector('h2')!.textContent))
     const matches = (body:string) => terms.every(term => base.includes(term) || body.includes(term))
-    if (terms.length && item && !codeSearch) {
+    if (terms.length && item && !codeSearch && !terms.every(t => code.includes(t))) {
       for (const note of item.notes) {
         const body = normalize(note.title + ' ' + note.text)
-        if (!matches(body) || !terms.some(t => body.includes(t))) continue
+        if (!matches(body) || !terms.some(t => !code.includes(t) && body.includes(t))) continue
         const link = document.createElement('a')
         link.href = note.url
         link.textContent = note.title
@@ -45,7 +45,7 @@ function update() {
     }
     hits.hidden = !hits.childElementCount
     const mismatch = (department && card.dataset.dept !== department) ||
-      (category.value && card.dataset.category !== category.value)
+      (category.value && !card.dataset.category?.split('|').includes(category.value))
     card.hidden = !eligible || !!mismatch || (!matches('') && hits.hidden)
     if (!card.hidden) total++
   }

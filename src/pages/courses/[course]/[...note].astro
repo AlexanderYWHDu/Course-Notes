@@ -5,6 +5,7 @@ import Layout from '../../../components/Layout.astro'
 import Save from '../../../components/Save.astro'
 import Icon from '../../../components/Icon.astro'
 import {library, type Course} from '../../../lib/library'
+
 export async function getStaticPaths() {
   return (await library()).flatMap(c => [undefined,...c.notes].map(n => ({
     params: {course:c.slug, note:n?.entry.id.split('/').pop()},
@@ -13,35 +14,78 @@ export async function getStaticPaths() {
 }
 interface Props { course: Course; note?: Course['notes'][number] }
 const {course:c, note} = Astro.props
-const {Content} = await render(note?.entry || c.guide)
+const {Content, headings} = await render(note?.entry || c.guide)
 const title = note?.title || c.title
-const items = [{title:'Course guide',url:c.url}, ...c.notes]
+const overview = {title: c.syllabus ? 'Syllabus' : 'Course guide', url:c.url}
+const items = [overview, ...c.notes]
 const current = items.findIndex(i => i.url === Astro.url.pathname)
 const next = items[current+1]
 const previous = items[current-1]
+const groups = [...new Set(c.notes.map(n=>n.section))].map(section=>({
+  section, notes:c.notes.filter(n=>n.section===section)
+}))
+const compact = groups.length > 1
+const clean = (label:string) => label.replace(/ \(★+\)$/,'').replace(/^PSYCH1000 Unit 2 (— )?/,'')
+const contents = headings.filter(h => h.depth === 2)
+const detailed = note?.section === 'Unit reviews'
 ---
-<Layout title={title + ' · ' + c.code} description={c.summary}>
+<Layout title={title + ' · ' + c.code} description={note ? note.title + ' · ' + c.title : c.summary}>
   <div class="reader" data-art={c.art}>
     <aside>
       <a class="back" href="/"><Icon name="ChevronLeft" size={16}/>All courses</a>
       <div class="course-label"><span class="code">{c.code}</span><Save course={c}/></div>
       <strong>{c.title}</strong>
-      <nav aria-label="In this course">
-        {items.map((item,i) => <a href={item.url} aria-current={i===current?'page':undefined}>
-          <Icon name={i?'FileText':'BookOpen'} size={17}/>{item.title}
-        </a>)}
+      <nav class:list={{compact}} aria-label="In this course">
+        <a href={c.url} aria-current={!note?'page':undefined}><Icon name="BookOpen" size={17}/>{overview.title}</a>
+        {compact ? (
+          <div class="sections">
+            {groups.map(({section,notes},i) => (
+              <details open={note ? note.section===section : i===0}>
+                <summary>{section}<small>{notes.length}</small></summary>
+                {notes.map(n => <a href={n.url} aria-current={n.url===note?.url?'page':undefined}>{clean(n.title)}</a>)}
+              </details>
+            ))}
+          </div>
+        ) : c.notes.map(n=>(
+          <a href={n.url} aria-current={n.url===note?.url?'page':undefined}><Icon name="FileText" size={17}/>{n.title}</a>
+        ))}
+        {compact && <select class="jump" aria-label="Jump to a note">
+          <option value="">Choose a note</option>
+          {groups.map(g=><optgroup label={g.section}>
+            {g.notes.map(n=><option selected={n.url===note?.url} value={n.url}>{clean(n.title)}</option>)}
+          </optgroup>)}
+        </select>}
       </nav>
     </aside>
     <article class="prose">
-      <h1>{title}</h1>
+      <h1>{clean(title)}</h1>
       {!note && <p class="lead">{c.summary}</p>}
+      {note && contents.length>=4 && <details class="contents">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">
+          {headings.filter(h => h.depth===2 || detailed).map(h=>(
+            <a class:list={{subtopic:h.depth>2}} href={'#'+h.slug}>{h.text}</a>
+          ))}
+        </nav>
+      </details>}
       <Content/>
-      {!note && c.notes.length>0 && <><h2>Lecture notes</h2><ol>{c.notes.map(n => <li><a href={n.url}>{n.title}</a></li>)}</ol></>}
+      {!note && c.notes.length>0 && <section class="directory">
+        <h2>{compact?'Study notes and practice':'Lecture notes'}</h2>
+        {compact ? groups.map(g=><details>
+          <summary>{g.section} ({g.notes.length})</summary>
+          <ul>{g.notes.map(n => <li><a href={n.url}>{clean(n.title)}</a></li>)}</ul>
+        </details>) : <ol>{c.notes.map(n => <li><a href={n.url}>{n.title}</a></li>)}</ol>}
+      </section>}
       {(note ? note.entry.data.sample : c.sample) && <p class="notice">Sample material · <a href="/about/">About these notes</a></p>}
-      <div class="pager">
-        {previous && <a href={previous.url}><small>Previous</small>{previous.title}</a>}
-        {next && <a class="next" href={next.url}><small>Next</small>{next.title}</a>}
-      </div>
+      {(previous || next) && <div class="pager">
+        {previous && <a href={previous.url}><small>Previous</small>{clean(previous.title)}</a>}
+        {next && <a class="next" href={next.url}><small>Next</small>{clean(next.title)}</a>}
+      </div>}
+      {note && contents.length>=4 && <a href="#main" class="back-top">Back to contents</a>}
     </article>
   </div>
 </Layout>
+<script>
+  const jump = document.querySelector<HTMLSelectElement>('.jump')
+  if (jump) jump.onchange = () => { if (jump.value) location.assign(jump.value) }
+</script>

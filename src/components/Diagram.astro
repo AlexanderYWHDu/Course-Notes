@@ -6,16 +6,36 @@ const tree = [1,2,4,8].map((count,i)=>range(count).map(j=>({x:66+(j-(count-1)/2)
 const y = (x:number) => 88-72*Math.exp(-((x-67)**2)/750)
 ---
 <svg class="diagram" viewBox="0 0 132 108" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-  {kind==='perception' && <>
-    {/* Figure and ground. The space between two profiles forms a vase. */}
+  {kind==='brain' && <g stroke-width="2.35" stroke-linecap="round">
     {['','translate(132 0) scale(-1 1)'].map(transform => (
-      <g transform={transform} stroke-width="2" stroke-linecap="round">
-        <path fill="currentColor" fill-opacity=".13" d="M66 12H33V17H37Q48 25 45 34L52 45Q54 48 46 49L46 52L43 54L46 57L44 60Q45 67 55 67Q62 77 43 89H38V95H66" stroke="none"/>
-        <path d="M66 12H33V17H37Q48 25 45 34L52 45Q54 48 46 49L46 52L43 54L46 57L44 60Q45 67 55 67Q62 77 43 89H38V95H66M37 17H66M43 89H66"/>
-        <path d="M26 20Q-4 53 27 86M19 17Q-14 53 20 90" stroke-width="1.4" opacity=".54"/>
+      <g transform={transform}>
+        <path d="M63 19C61 7 45 6 41 17C31 15 23 25 26 34C18 37 14 48 20 56C12 66 18 79 29 81C30 92 41 96 48 92C54 101 64 96 64 88Z" fill="currentColor" fill-opacity=".09"/>
+        <path d="M41 17Q38 25 46 29M26 34Q34 30 38 39T52 42Q57 36 51 30M20 56Q27 50 34 56T48 54M29 81Q26 71 36 69Q45 68 41 58M48 92Q43 84 51 78T52 64M64 57Q56 57 55 50M63 24L57 22M63 84L58 82M32 69L25 65"/>
       </g>
     ))}
-  </>}
+  </g>}
+  {kind==='plato' && <g stroke-linecap="round" stroke-width="2.05">
+    <circle cx="66" cy="53" r="47" opacity=".24" stroke-dasharray="2 4"/>
+    <path d="M19 99Q21 90 38 86L52 80L52 71Q45 74 41 68Q35 70 33 63Q26 61 29 54Q24 50 27 44Q23 38 31 33Q29 25 38 23Q37 16 47 17Q51 9 59 13Q68 7 75 13Q85 11 89 20L85 26L87 35L84 40L94 52Q95 55 87 55L89 60L87 63Q94 73 88 79Q90 87 84 88Q82 96 71 92L66 99Z" fill="currentColor" fill-opacity=".09"/>
+    <path d="M84 26Q77 17 64 21Q53 20 50 32Q57 35 55 43L53 50L57 57Q60 62 67 59L77 54Q81 51 87 55M53 50Q48 39 43 45Q39 52 49 58Q53 60 55 55M72 35Q79 31 86 35M74 39L82 39L78 43M79 40L79 41M80 48L84 52M89 60Q82 57 77 62L71 67M87 63L81 64M81 70Q84 72 82 79M86 79L84 88M76 69Q71 72 75 79T73 87M69 63Q62 68 68 76L68 84M57 57Q54 71 62 78Q60 86 71 92M51 69L58 72M36 87L54 96L58 99M52 80L60 89"/>
+    <path d="M59 13Q50 14 52 21M42 22Q47 20 47 26T40 30Q34 28 33 37M50 32Q42 31 41 37Q33 34 32 43T38 48M28 54Q31 50 35 55M41 68Q37 64 42 61M47 57Q46 64 52 64M62 16L67 14M75 15Q82 16 81 20" stroke-width="1.7"/>
+  </g>}
+  {kind==='mind' && <g stroke-linecap="round" stroke-width="2.15">
+    <path d="M46 96V81L34 80Q29 79 29 74L30 61L21 58L31 40C32 21 47 10 65 10C89 10 101 27 101 46Q101 60 88 73V96Z" fill="currentColor" fill-opacity=".07"/>
+    <path d="M53 96V83Q53 77 62 76C76 74 85 62 85 47C85 35 76 27 64 27C54 27 47 34 47 42Q47 48 52 52"/>
+    <path d="M88 96Q104 80 94 65Q88 56 91 47Q99 24 78 14M40 46H33M49 81L58 81" opacity=".5"/>
+    <circle cx="64" cy="46" r="12" fill="var(--panel)"/>
+    <circle cx="64" cy="46" r="4" fill="currentColor"/>
+    <path d="M57 62Q69 68 79 58M104 25L112 19M109 38L121 36M106 52L116 55"/>
+  </g>}
+  {kind==='language' && <g stroke-width="2.2">
+    <path d="M61 38H108Q120 38 120 50V74Q120 85 108 85H102V98L85 85H61Q49 85 49 74V50Q49 38 61 38Z" fill="currentColor" fill-opacity=".1"/>
+    <path d="M23 12H65Q76 12 76 23V49Q76 60 65 60H43L26 73V60H23Q12 60 12 49V23Q12 12 23 12Z" fill="var(--panel)"/>
+    <g font-family="Georgia,serif" stroke="none" fill="currentColor" text-anchor="middle">
+      <text x="44" y="46" font-size="31">/ə/</text>
+      <text x="96" y="73" font-size="34">ŋ</text>
+    </g>
+  </g>}
   {kind==='network' && <>
     {layers.slice(1).map((row,i)=>row.map(p=>layers[i].map(q=><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke-width="1" opacity=".62"/>)))}
     {layers.flat().map(p=><circle cx={p.x} cy={p.y} r="5" fill="var(--panel)"/> )}

@@ -21,6 +21,12 @@ test('every indexed course and note has a page', () => {
 test('local links work and math renders', () => {
   for (const filename of html) {
     const page = read(join('dist',filename))
+    if (filename.startsWith('courses')) {
+      assert.doesNotMatch(page,/\[\[|\[!(check|warning|hint|answer)\]/,filename)
+      for (const [,id] of page.matchAll(/href="#([^"]+)"/g)) {
+        assert.ok(page.includes('id="' + decodeURIComponent(id) + '"'), filename + ' missing anchor ' + id)
+      }
+    }
     assert.doesNotMatch(page,/katex-error|class="math-(inline|display)"/,filename)
     for (const [,href] of page.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
       if (href.startsWith('//')) continue
