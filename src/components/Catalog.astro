@@ -2,7 +2,6 @@
 import Layout from './Layout.astro'
 import Icon from './Icon.astro'
 import Save from './Save.astro'
-import Campus from './Campus.astro'
 import Diagram from './Diagram.astro'
 import {library} from '../lib/library'
 const {saved=false} = Astro.props
@@ -13,9 +12,10 @@ const title = saved ? 'Saved courses' : 'Course Notes'
 ---
 <Layout title={title}>
   <section class="intro">
-    <Campus/>
-    <h1>{title}</h1>
-    <p>{saved ? 'Your bookmarks on this browser.' : 'Explore WashU electives in the humanities and social sciences, plus upper-level courses across departments.'}</p>
+    <div>
+      <h1>{title}</h1>
+      <p>{saved ? 'Your bookmarks on this browser.' : 'I focus on CS and ESE electives in robotics, machine learning, control, and computer systems. I also share my picks in the humanities and social sciences.'}</p>
+    </div>
     <label class="search">
       <Icon name="Search" size={21}/>
       <input type="search" placeholder="Search courses and notes…" aria-label="Search courses and notes" aria-keyshortcuts="/" />
