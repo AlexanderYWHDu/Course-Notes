@@ -11,7 +11,9 @@ let department = ''
 let loading:Promise<void> | undefined
 
 function update() {
-  const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  const query = search.value.toLowerCase()
+  const semester = query.match(/\b(?:spring|summer|fall|winter)\s*\d{4}\b/)?.[0] ?? ''
+  const terms = query.replace(semester, ' ').replace(/\bhw\s+(?=\d)/g, 'hw').split(/\s+/).filter(Boolean)
   if (terms.length && !loading) {
     loading = fetch('/search.json').then(r => r.json()).then((data:Entry[]) => {
       for (const item of data) index.set(item.slug, item)
@@ -44,7 +46,8 @@ function update() {
       }
     }
     hits.hidden = !hits.childElementCount
-    const mismatch = (department && card.dataset.dept !== department) ||
+    const mismatch = (semester && normalize(card.querySelector('.term')!.textContent!) !== normalize(semester)) ||
+      (department && card.dataset.dept !== department) ||
       (category.value && !card.dataset.category?.split('|').includes(category.value))
     card.hidden = !eligible || !!mismatch || (!matches('') && hits.hidden)
     if (!card.hidden) total++

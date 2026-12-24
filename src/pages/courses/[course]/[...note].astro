@@ -16,7 +16,7 @@ interface Props { course: Course; note?: Course['notes'][number] }
 const {course:c, note} = Astro.props
 const {Content, headings} = await render(note?.entry || c.guide)
 const title = note?.title || c.title
-const overview = {title: c.syllabus ? 'Syllabus' : 'Course guide', url:c.url}
+const overview = {title: 'Syllabus', url:c.url}
 const items = [overview, ...c.notes]
 const current = items.findIndex(i => i.url === Astro.url.pathname)
 const next = items[current+1]
@@ -27,13 +27,14 @@ const groups = [...new Set(c.notes.map(n=>n.section))].map(section=>({
 const compact = groups.length > 1
 const clean = (label:string) => label.replace(/ \(★+\)$/,'').replace(/^PSYCH1000 Unit 2 (— )?/,'')
 const contents = headings.filter(h => h.depth === 2)
+const calendar = contents.find(h=>h.text.includes('calendar'))
 const detailed = note?.section === 'Unit reviews'
 ---
 <Layout title={title + ' · ' + c.code} description={note ? note.title + ' · ' + c.title : c.summary}>
   <div class="reader" data-art={c.art}>
     <aside>
       <a class="back" href="/"><Icon name="ChevronLeft" size={16}/>All courses</a>
-      <div class="course-label"><span class="code">{c.code}</span><Save course={c}/></div>
+      <div class="course-label"><span class="code">{c.code}</span><span class="term">{c.term}</span><Save course={c}/></div>
       <strong>{c.title}</strong>
       <nav class:list={{compact}} aria-label="In this course">
         <a href={c.url} aria-current={!note?'page':undefined}><Icon name="BookOpen" size={17}/>{overview.title}</a>
@@ -57,10 +58,11 @@ const detailed = note?.section === 'Unit reviews'
         </select>}
       </nav>
     </aside>
-    <article class="prose">
+    <article class:list={['prose', {syllabus: !note}]}>
       <h1>{clean(title)}</h1>
-      {!note && <p class="lead">{c.summary}</p>}
-      {note && contents.length>=4 && <details class="contents">
+      {!note && <p class="lead">{c.term} · {c.summary}</p>}
+      {!note && calendar && <a class="calendar-link" href={'#'+calendar.slug}><Icon name="BookOpen" size={17}/>{calendar.text}</a>}
+      {contents.length>=4 && <details class="contents">
         <summary>On this page</summary>
         <nav aria-label="On this page">
           {headings.filter(h => h.depth===2 || detailed).map(h=>(
@@ -81,7 +83,7 @@ const detailed = note?.section === 'Unit reviews'
         {previous && <a href={previous.url}><small>Previous</small>{clean(previous.title)}</a>}
         {next && <a class="next" href={next.url}><small>Next</small>{clean(next.title)}</a>}
       </div>}
-      {note && contents.length>=4 && <a href="#main" class="back-top">Back to contents</a>}
+      {contents.length>=4 && <a href="#main" class="back-top">Back to contents</a>}
     </article>
   </div>
 </Layout>

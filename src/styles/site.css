@@ -101,7 +101,19 @@ footer{border-top:1px solid var(--line);margin-top:54px;padding:24px 0 32px;just
 .reader{display:grid;grid-template-columns:260px minmax(0,700px);gap:8%;margin-top:50px}
 aside{align-self:start;position:sticky;top:24px;max-height:90vh;overflow:auto}
 .back{gap:5px;font-size:.94rem;color:var(--quiet);margin-bottom:24px}
-.course-label{justify-content:space-between;margin-bottom:8px}
+.card-label,.course-label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.card-label{max-width:calc(100% - 32px)}
+.term{font-size:.88rem;color:var(--quiet);white-space:nowrap;font-weight:500}
+[data-view=list] .card-label{max-width:none}
+@media(min-width:761px){[data-view=list] .card-label{flex-direction:column;align-items:start;gap:3px}}
+.course-label{margin-bottom:8px}
+.course-label .save{margin-left:auto}
+.syllabus .calendar-link{display:inline-flex;gap:9px;align-items:center;margin:0 0 18px;font-size:1rem;font-weight:600}
+.syllabus table :is(th,td):first-child{min-width:5.2rem}
+.syllabus table tr:hover td{background:var(--hover)}
+.syllabus table{margin-bottom:24px}
+@media(max-width:760px){.course-label .save{margin-left:0}}
+@media(max-width:420px){.course-label .term{order:3;flex-basis:100%}}
 aside strong{display:block;font-size:1.1rem;margin-bottom:20px}
 aside nav a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:8px;font-size:.96rem;color:var(--quiet)}
 aside nav a:hover,aside nav a[aria-current]{color:var(--blue);background:var(--hover)}
@@ -151,6 +163,8 @@ aside nav a:hover,aside nav a[aria-current]{color:var(--blue);background:var(--h
   .intro p{max-width:51%}
   .card h2{font-size:1.5rem}
   .reader{gap:5%;grid-template-columns:220px minmax(0,1fr)}
+  .course-label{column-gap:5px}
+  .course-label .term{font-size:.8rem}
 }
 @media(max-width:980px){
   .toolbar{flex-wrap:wrap;gap:10px}
@@ -204,6 +218,8 @@ aside nav a:hover,aside nav a[aria-current]{color:var(--blue);background:var(--h
   .intro h1{max-width:65%}
 }
 @media(max-width:380px){
+  .syllabus table :is(th,td){hyphens:auto;overflow-wrap:anywhere}
+  .syllabus table :is(th,td):first-child{min-width:4.3rem}
   .brand{font-size:1.4rem}.brand img{width:23px}
   .bar nav{gap:10px}.bar nav a{font-size:.82rem}
   .filters button{font-size:.78rem;padding:6px 7px}

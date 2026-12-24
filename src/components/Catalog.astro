@@ -40,12 +40,12 @@ const title = saved ? 'Saved courses' : 'Course Notes'
     {courses.map(c => (
       <article class="card" data-slug={c.slug} data-art={c.art} data-dept={c.dept} data-category={c.category.join('|')} hidden={saved}>
         <Diagram kind={c.art}/>
-        <span class="code">{c.code}</span>
+        <div class="card-label"><span class="code">{c.code}</span><span class="term">{c.term}</span></div>
         <Save course={c}/>
         <h2><a href={c.url}>{c.title}</a></h2>
         <div class="meta">
-          <span><Icon name="BookOpen" size={16}/>{c.syllabus ? 'Syllabus' : 'Course guide'}</span>
-          {c.notes.length ? <span><Icon name="FileText" size={16}/>{c.notes.length} {c.notes.length===1?'note':'notes'}</span> : <span>{c.syllabus}</span>}
+          <span><Icon name="BookOpen" size={16}/>Syllabus</span>
+          {c.notes.length > 0 && <span><Icon name="FileText" size={16}/>{c.notes.length} {c.notes.length===1?'note':'notes'}</span>}
         </div>
         <div class="hits" hidden></div>
       </article>
