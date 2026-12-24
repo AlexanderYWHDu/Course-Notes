@@ -4,6 +4,7 @@ title: Probability
 sample: true
 order: 2
 art: bell
+category: Upper-level
 summary: "Learn to describe uncertainty, revise a prediction after an observation and calculate long-run averages."
 ---
 
@@ -15,6 +16,6 @@ Counting, sums, single-variable integration and basic set operations.
 
 Draw a probability tree before reaching for a formula. Label each edge with a conditional probability.
 
-## Related courses
+## Related course
 
-[SDS 3020](/courses/sds3020/) and [MATH 3010](/courses/math3010/)
+[ESE 4170 · Machine Learning and Pattern Classification](/courses/ese4170/) applies probability to decisions under uncertainty.

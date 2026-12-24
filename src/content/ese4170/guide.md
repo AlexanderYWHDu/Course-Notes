@@ -4,6 +4,7 @@ title: Machine Learning and Pattern Classification
 sample: true
 order: 1
 art: network
+category: Upper-level
 summary: "How does a classifier turn measurements into a decision? Start with a straight boundary and work toward models that can bend."
 ---
 
@@ -15,6 +16,6 @@ Matrix multiplication, derivatives and conditional probability.
 
 Train two models on the same split. Compare their errors on unseen data and inspect a case where they disagree.
 
-## Related courses
+## Related course
 
-[SDS 4010](/courses/sds4010/) and [MATH 3300](/courses/math3300/)
+[SDS 4010 · Probability](/courses/sds4010/) covers the conditional probabilities used in Bayesian classification.

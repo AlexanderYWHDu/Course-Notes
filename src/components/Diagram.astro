@@ -6,6 +6,16 @@ const tree = [1,2,4,8].map((count,i)=>range(count).map(j=>({x:66+(j-(count-1)/2)
 const y = (x:number) => 88-72*Math.exp(-((x-67)**2)/750)
 ---
 <svg class="diagram" viewBox="0 0 132 108" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+  {kind==='perception' && <>
+    {/* Figure and ground. The space between two profiles forms a vase. */}
+    {['','translate(132 0) scale(-1 1)'].map(transform => (
+      <g transform={transform} stroke-width="2" stroke-linecap="round">
+        <path fill="currentColor" fill-opacity=".13" d="M66 12H33V17H37Q48 25 45 34L52 45Q54 48 46 49L46 52L43 54L46 57L44 60Q45 67 55 67Q62 77 43 89H38V95H66" stroke="none"/>
+        <path d="M66 12H33V17H37Q48 25 45 34L52 45Q54 48 46 49L46 52L43 54L46 57L44 60Q45 67 55 67Q62 77 43 89H38V95H66M37 17H66M43 89H66"/>
+        <path d="M26 20Q-4 53 27 86M19 17Q-14 53 20 90" stroke-width="1.4" opacity=".54"/>
+      </g>
+    ))}
+  </>}
   {kind==='network' && <>
     {layers.slice(1).map((row,i)=>row.map(p=>layers[i].map(q=><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke-width="1" opacity=".62"/>)))}
     {layers.flat().map(p=><circle cx={p.x} cy={p.y} r="5" fill="var(--panel)"/> )}

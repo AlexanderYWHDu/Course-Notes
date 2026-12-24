@@ -14,7 +14,8 @@ const guides = defineCollection({
   schema: common.extend({
     code: z.string().regex(/^[A-Z]+ [0-9A-Z]+$/),
     summary: z.string(),
-    art: z.enum(['network','bell','tree','cube','sets','scatter']).default('network')
+    category: z.enum(['Upper-level', 'Humanities & social sciences']),
+    art: z.enum(['network','bell','tree','cube','sets','scatter','perception']).default('network')
   })
 })
 const notes = defineCollection({

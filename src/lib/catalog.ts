@@ -2,6 +2,7 @@ const search = document.querySelector<HTMLInputElement>('input[type=search]')!
 const cards = [...document.querySelectorAll<HTMLElement>('.card')]
 const savedOnly = document.querySelector<HTMLElement>('.catalog')!.dataset.saved === 'yes'
 const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
+const category = document.querySelector<HTMLSelectElement>('#category')!
 const modes = document.querySelectorAll<HTMLButtonElement>('[data-view-mode]')
 const normalize = (s:string) => s.toLowerCase().replace(/\s+/g, '')
 type Entry = {slug:string, code:string, text:string, notes:{title:string, url:string, text:string}[]}
@@ -43,7 +44,9 @@ function update() {
       }
     }
     hits.hidden = !hits.childElementCount
-    card.hidden = !eligible || (!!department && card.dataset.dept !== department) || (!matches('') && hits.hidden)
+    const mismatch = (department && card.dataset.dept !== department) ||
+      (category.value && card.dataset.category !== category.value)
+    card.hidden = !eligible || !!mismatch || (!matches('') && hits.hidden)
     if (!card.hidden) total++
   }
   filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === department)))
@@ -61,9 +64,11 @@ modes.forEach(b => b.onclick = () => {
   try { localStorage.setItem('folio.view', b.dataset.viewMode!) } catch {}
 })
 filters.forEach(b => b.onclick = () => { department = b.dataset.filter!; update() })
+category.onchange = update
 document.querySelector('#empty button')!.addEventListener('click', () => {
   search.value = ''
   department = ''
+  category.value = ''
   update()
   search.focus()
 })
