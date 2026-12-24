@@ -1,0 +1,47 @@
+---
+import {render} from 'astro:content'
+import 'katex/dist/katex.min.css'
+import Layout from '../../../components/Layout.astro'
+import Save from '../../../components/Save.astro'
+import Icon from '../../../components/Icon.astro'
+import {library, type Course} from '../../../lib/library'
+export async function getStaticPaths() {
+  return (await library()).flatMap(c => [undefined,...c.notes].map(n => ({
+    params: {course:c.slug, note:n?.entry.id.split('/').pop()},
+    props: {course:c, note:n}
+  })))
+}
+interface Props { course: Course; note?: Course['notes'][number] }
+const {course:c, note} = Astro.props
+const {Content} = await render(note?.entry || c.guide)
+const title = note?.title || c.title
+const items = [{title:'Course guide',url:c.url}, ...c.notes]
+const current = items.findIndex(i => i.url === Astro.url.pathname)
+const next = items[current+1]
+const previous = items[current-1]
+---
+<Layout title={title + ' · ' + c.code} description={c.summary}>
+  <div class="reader" data-art={c.art}>
+    <aside>
+      <a class="back" href="/"><Icon name="ChevronLeft" size={16}/>All courses</a>
+      <div class="course-label"><span class="code">{c.code}</span><Save course={c}/></div>
+      <strong>{c.title}</strong>
+      <nav aria-label="In this course">
+        {items.map((item,i) => <a href={item.url} aria-current={i===current?'page':undefined}>
+          <Icon name={i?'FileText':'BookOpen'} size={17}/>{item.title}
+        </a>)}
+      </nav>
+    </aside>
+    <article class="prose">
+      <h1>{title}</h1>
+      {!note && <p class="lead">{c.summary}</p>}
+      <Content/>
+      {!note && c.notes.length>0 && <><h2>Lecture notes</h2><ol>{c.notes.map(n => <li><a href={n.url}>{n.title}</a></li>)}</ol></>}
+      {(note ? note.entry.data.sample : c.sample) && <p class="notice">Sample material · <a href="/about/">About these notes</a></p>}
+      <div class="pager">
+        {previous && <a href={previous.url}><small>Previous</small>{previous.title}</a>}
+        {next && <a class="next" href={next.url}><small>Next</small>{next.title}</a>}
+      </div>
+    </article>
+  </div>
+</Layout>

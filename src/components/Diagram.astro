@@ -1,0 +1,33 @@
+---
+const {kind} = Astro.props
+const range = (n:number) => Array.from({length:n},(_,i)=>i)
+const layers = [3,5,4,2].map((count,i)=>range(count).map(j=>({x:14+i*34,y:54+(j-(count-1)/2)*21})))
+const tree = [1,2,4,8].map((count,i)=>range(count).map(j=>({x:66+(j-(count-1)/2)*(120/count),y:16+i*25})))
+const y = (x:number) => 88-72*Math.exp(-((x-67)**2)/750)
+---
+<svg class="diagram" viewBox="0 0 132 108" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+  {kind==='network' && <>
+    {layers.slice(1).map((row,i)=>row.map(p=>layers[i].map(q=><line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke-width="1" opacity=".62"/>)))}
+    {layers.flat().map(p=><circle cx={p.x} cy={p.y} r="5" fill="var(--panel)"/> )}
+  </>}
+  {kind==='bell' && <>
+    <path d="M4 88H129M67 9V96" stroke-dasharray="3 3"/>
+    {range(17).map(i=><path d={'M'+(32+i*3.5)+' 87 V'+y(32+i*3.5)} opacity=".46"/>)}
+    <polyline points={range(125).map(i=>(i+4)+','+y(i+4)).join(' ')} stroke-width="2.5"/>
+  </>}
+  {kind==='tree' && <>
+    {tree.slice(1).map((row,i)=>row.map((p,j)=><line x1={p.x} y1={p.y} x2={tree[i][j>>1].x} y2={tree[i][j>>1].y}/>))}
+    {tree.flat().map((p,i)=><circle cx={p.x} cy={p.y} r={i<7?6:4} fill={i<7?'var(--panel)':'currentColor'}/>)}
+  </>}
+  {kind==='cube' && <g transform="translate(65 55)">
+    {['matrix(1 .5 0 1 -42 -22)','matrix(1 -.5 0 1 0 -1)','matrix(1 -.5 1 .5 -42 -22)'].map((t,i)=><g transform={t}>
+      <rect width="42" height="42" fill="currentColor" fill-opacity={.1+i*.08}/>
+      <path d="M14 0V42M28 0V42M0 14H42M0 28H42"/>
+    </g>)}
+  </g>}
+  {kind==='sets' && <>{[0,120,240].map(a=><circle cx="66" cy="36" r="30" transform={'rotate('+a+' 66 55)'} fill="currentColor" fill-opacity=".12"/>)}</>}
+  {kind==='scatter' && <>
+    <path d="M14 10V92H126M18 83L119 19"/>
+    {range(25).map(i=><circle cx={21+i*4} cy={79-i*2.4+Math.sin(i*21)*14+Math.cos(i*8)*9} r="2.6" stroke="none" fill="currentColor"/>)}
+  </>}
+</svg>

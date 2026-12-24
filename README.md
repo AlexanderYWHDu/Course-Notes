@@ -1,0 +1,39 @@
+# Folio · WashU Course Notes
+
+独立的英文课程指南与笔记站。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
+
+## 本地运行
+
+使用 Node.js 24 和 npm。第一次运行 `npm ci`，随后运行 `npm run dev`。按终端提示打开本地地址。
+
+- `npm test` 生成网站并检查站内链接、搜索索引和草稿。
+- `npm run preview` 预览上一次构建的 dist 目录。
+
+## 添加笔记
+
+在 `src/content/<课程目录>/notes/` 新增 Markdown。可以复制 [写作模板](src/content/ese4170/notes/writing-template.md)，重命名为小写英文短横线文件名，例如 `lecture-03.md`。修改开头的标题和顺序。发布前移除 `draft: true`。
+
+```md
+---
+title: Gradient descent
+order: 3
+---
+
+## Motivation
+
+A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
+```
+
+用 `$...$` 和 `$$...$$` 写行内或独立公式。代码用带语言名的围栏。例题解答可用模板里的 details 折叠块。图片可以放在 `public/images/`，使用 `![图示](/images/plot.svg)` 引用。
+
+## 添加课程
+
+复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分。art 可选 network、bell、tree、cube、sets、scatter。
+
+每门课的正文都可自由加上学期、选课经验、先修要求、复习清单和资源。现有六门课和十二篇笔记是 AI 示例。用自己的内容替换后删掉相应文件的 `sample: true`。修改示例说明时同步更新 `src/pages/about.astro`。
+
+**仓库公开。** draft 只隐藏网页和搜索条目，GitHub 仍能看到已提交的源文件。个人草稿可以放在已忽略的 `private/` 下。public 里的文件会全部发布。
+
+## 部署
+
+Vercel 构建命令为 `npm run build`，输出目录为 `dist`，无需数据库或密钥。连接 GitHub 后，推送 main 会更新生产站点。在提交前运行测试并检查 Git 暂存区。

@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/source-serif-4/index.css'
+import '../styles/site.css'
+import Icon from './Icon.astro'
+const { title, description = 'Independent course guides and study notes for WashU students.' } = Astro.props
+const path = Astro.url.pathname
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Folio</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/folio.svg" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('folio.theme') || 'light'
+        document.documentElement.dataset.view = localStorage.getItem('folio.view') || 'grid'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header><div class="wrap bar">
+      <a class="brand" href="/"><img src="/folio.svg" width="36" height="36" alt=""/>Folio</a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={path === '/' || path.startsWith('/courses/') ? 'page' : undefined}>Courses</a>
+        <a href="/saved/" aria-current={path === '/saved/' ? 'page' : undefined}><Icon name="Bookmark" size={17}/>Saved</a>
+        <a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
+      </nav>
+      <button id="theme" aria-label="Dark mode" title="Toggle dark mode">
+        <Icon name="Moon"/><Icon name="Sun"/>
+      </button>
+    </div></header>
+    <main class="wrap" id="main"><slot/></main>
+    <footer class="wrap">
+      <span>Folio · Independent notes for WashU students</span>
+      <a href="/about/">About these notes</a>
+    </footer>
+    <script>
+      const root = document.documentElement
+      const toggle = document.querySelector('#theme')!
+      toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+      toggle.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark'
+        root.dataset.theme = dark ? 'dark' : 'light'
+        toggle.setAttribute('aria-pressed', String(dark))
+        try { localStorage.setItem('folio.theme', root.dataset.theme) } catch {}
+      })
+    </script>
+  </body>
+</html>

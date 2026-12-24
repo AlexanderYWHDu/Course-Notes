@@ -1,0 +1,55 @@
+---
+import Layout from './Layout.astro'
+import Icon from './Icon.astro'
+import Save from './Save.astro'
+import Campus from './Campus.astro'
+import Diagram from './Diagram.astro'
+import {library} from '../lib/library'
+const {saved=false} = Astro.props
+const courses = await library()
+const depts = [...new Set(courses.map(c => c.dept))].sort()
+const title = saved ? 'Saved courses' : 'Course Notes'
+---
+<Layout title={title}>
+  <section class="intro">
+    <Campus/>
+    <h1>{title}</h1>
+    <p>{saved ? 'Your bookmarks on this browser.' : 'Independent course guides and study notes for WashU students.'}</p>
+    <label class="search">
+      <Icon name="Search" size={21}/>
+      <input type="search" placeholder="Search courses and notes…" aria-label="Search courses and notes" aria-keyshortcuts="/" />
+      <kbd>/</kbd>
+    </label>
+  </section>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Department">
+      {['All courses', ...depts].map((d,i) => <button data-filter={i ? d : ''} aria-pressed={i===0}>{d}</button>)}
+    </div>
+    <div class="switch" role="group" aria-label="Course layout">
+      <button data-view-mode="grid" aria-label="Grid view" title="Grid view"><Icon name="LayoutGrid" size={18}/></button>
+      <button data-view-mode="list" aria-label="List view" title="List view"><Icon name="List" size={20}/></button>
+    </div>
+  </div>
+  <p class="sr" aria-live="polite" id="count"></p>
+  <div class="catalog" data-saved={saved?'yes':'no'}>
+    {courses.map(c => (
+      <article class="card" data-slug={c.slug} data-art={c.art} data-dept={c.dept} hidden={saved}>
+        <Diagram kind={c.art}/>
+        <span class="code">{c.code}</span>
+        <Save course={c}/>
+        <h2><a href={c.url}>{c.title}</a></h2>
+        <div class="meta">
+          <span><Icon name="BookOpen" size={16}/>Course guide</span>
+          <span><Icon name="FileText" size={16}/>{c.notes.length} {c.notes.length===1?'note':'notes'}</span>
+        </div>
+        <div class="hits" hidden></div>
+      </article>
+    ))}
+  </div>
+  <div id="empty" hidden><h2>No matching courses</h2><button>Clear filters</button></div>
+  {saved && <div id="unsaved" hidden><h2>No saved courses yet</h2><p>Select the bookmark on a course to keep it here.</p><a href="/">Browse courses</a></div>}
+  <noscript>Enable JavaScript to search, filter or save courses.</noscript>
+</Layout>
+<script>
+  import '../lib/catalog'
+</script>

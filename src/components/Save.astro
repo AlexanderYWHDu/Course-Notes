@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro'
+const {course} = Astro.props
+---
+<button class="save" data-save={course.slug} aria-label={'Save '+course.code} aria-pressed="false" title="Save course">
+  <Icon name="Bookmark" size={21}/>
+</button>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-save]')
+  function sync() {
+    for (const button of buttons) {
+      let saved = false
+      try { saved = localStorage.getItem('folio.saved.' + button.dataset.save) === '1' } catch {}
+      button.setAttribute('aria-pressed', String(saved))
+      button.title = saved ? 'Remove from saved' : 'Save course'
+    }
+    document.dispatchEvent(new Event('savedchange'))
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const key = 'folio.saved.' + button.dataset.save
+      try {
+        if (localStorage.getItem(key)) localStorage.removeItem(key)
+        else localStorage.setItem(key, '1')
+        sync()
+      } catch { alert('Allow browser storage to save courses on this device.') }
+    })
+  }
+  window.addEventListener('pageshow', sync)
+  window.addEventListener('storage', sync)
+  sync()
+</script>
