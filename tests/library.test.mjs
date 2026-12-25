@@ -31,6 +31,37 @@ test('semester labels and detailed calendars are published without private files
   assert.ok(!existsSync('dist/private'))
 })
 
+test('SDS 4010 maps all 40 lectures to the numbered chapters', () => {
+  const { notes } = index.find(course => course.slug === 'sds4010')
+  const map = read('dist/courses/sds4010/lecture-map/index.html')
+  const chapters = notes.filter(note => /^\d\d · /.test(note.title))
+  assert.equal(chapters.length, 18)
+  const list = map.split('id="chapters"')[1].split('id="lecture-map"')[0]
+  const rows = map.split('id="lecture-map"')[1].split('<tbody>')[1].split('</tbody>')[0]
+  assert.deepEqual([...list.matchAll(/href="([^"]+)"/g)].map(m => m[1]), chapters.map(n => n.url))
+  const lectures = [...rows.matchAll(/<tr>([\s\S]*?)<\/tr>/g)]
+  assert.equal(lectures.length, 40)
+  for (const [i, [, row]] of lectures.entries()) {
+    assert.match(row, new RegExp('<td[^>]*>' + (i+1) + '</td>'))
+    const links = [...row.matchAll(/href="([^"]+)">(\d+)<\/a>/g)]
+    assert.ok(links.length, 'Lecture ' + (i+1))
+    for (const [, url, number] of links) assert.equal(url, chapters[Number(number)-1].url)
+  }
+})
+
+test('PHIL 1040 links each reflection from the assigned reading in class order', () => {
+  const { notes } = index.find(course => course.slug === 'phil1040')
+  const guide = read('dist/courses/phil1040/index.html')
+  const links = [...guide.matchAll(/href="([^"]+)">Reflection<\/a>/g)]
+  assert.equal(notes.length, 25)
+  assert.deepEqual(links.map(m => m[1]), notes.map(note => note.url))
+  for (const note of notes) {
+    const page = read(join('dist', note.url, 'index.html'))
+    for (const id of ['outline', 'question-1', 'question-2']) assert.ok(page.includes('id="'+id+'"'), note.url)
+    assert.doesNotMatch(page, /\.docx|Sample material|Project Gutenberg/i)
+  }
+})
+
 test('every indexed course and note has a page', () => {
   assert.ok(index.length)
   for (const course of index) {

@@ -71,8 +71,8 @@ const detailed = note?.section === 'Unit reviews'
         </nav>
       </details>}
       <Content/>
-      {!note && c.notes.length>0 && <section class="directory">
-        <h2>{compact?'Study notes and practice':'Lecture notes'}</h2>
+      {!note && c.notes.length>0 && <section class="directory" id="course-notes">
+        <h2>{c.notesHeading ?? (compact?'Study notes and practice':'Lecture notes')}</h2>
         {compact ? groups.map(g=><details>
           <summary>{g.section} ({g.notes.length})</summary>
           <ul>{g.notes.map(n => <li><a href={n.url}>{clean(n.title)}</a></li>)}</ul>

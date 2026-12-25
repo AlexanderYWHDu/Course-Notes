@@ -15,6 +15,7 @@ const guides = defineCollection({
   schema: common.extend({
     code: z.string().regex(/^[A-Z]+ [0-9A-Z]+$/),
     summary: z.string(),
+    notesHeading: z.string().optional(),
     category: z.union([category, z.array(category).min(1)]).transform(value => [value].flat()),
     term: z.string().regex(/^(Spring|Summer|Fall|Winter) \d{4}$/),
     art: z.enum(['network','bell','tree','cube','sets','scatter','brain','plato','mind','language']).default('network')

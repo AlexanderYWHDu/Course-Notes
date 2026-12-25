@@ -32,7 +32,7 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 用 `category: Upper-level` 或 `category: Humanities & social sciences` 指定选修分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
 
-笔记可用 `section` 分组，组内按 `order` 排序。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。ESE 4170 和 SDS 4010 的笔记仍为 AI 示例，大纲已按 Fall 2026 整理。替换示例笔记后删掉相应文件的 `sample: true`，同步更新 `src/pages/about.astro`。
+笔记可用 `section` 分组，组内按 `order` 排序。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。ESE 4170 的笔记仍为 AI 示例，替换后删掉相应文件的 `sample: true`，同步更新 `src/pages/about.astro`。
 
 **仓库公开。** draft 只隐藏网页和搜索条目，GitHub 仍能看到已提交的源文件。个人草稿可以放在已忽略的 `private/` 下。public 里的文件会全部发布。
 
