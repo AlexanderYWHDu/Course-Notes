@@ -1,5 +1,114 @@
 ---
 import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+
+const resources = [
+  {
+    topic: 'Differential equations',
+    links: [
+      {
+        title: 'Differential Equations and Dynamical Systems',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=9fQkLQZe3u8&list=PLMrJAkhIeNNTYaOnVI3QpH7jgULnAmvPA'
+      }
+    ]
+  },
+  {
+    topic: 'Linear algebra',
+    links: [
+      {
+        title: 'Essence of Linear Algebra',
+        by: '3Blue1Brown',
+        url: 'https://www.youtube.com/watch?v=fNk_zzaMoSs&list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab'
+      }
+    ]
+  },
+  {
+    topic: 'Probability & statistics',
+    links: [
+      {
+        title: 'Probability Bootcamp',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=sQqniayndb4&list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V'
+      },
+      {
+        title: 'Introduction to Statistics and Data Analysis',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=QIXUTsdj_oA&list=PLMrJAkhIeNNT14qn1c5qdL29A1UaHamjx'
+      }
+    ]
+  },
+  {
+    topic: 'Vector calculus & PDEs',
+    links: [
+      {
+        title: 'Vector Calculus and Partial Differential Equations',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=Jt5R-Tm8cV8&list=PLMrJAkhIeNNQromC4WswpU1krLOq5Ro6S'
+      }
+    ]
+  },
+  {
+    topic: 'Optimization',
+    links: [
+      {
+        title: 'Optimization Bootcamp',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=lPBPbGmw1_4&list=PLMrJAkhIeNNS3UT10txhV70ZwIeIjkMQp'
+      }
+    ]
+  },
+  {
+    topic: 'Control theory',
+    links: [
+      {
+        title: 'Control Bootcamp',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=Pi7l8mMjYVE&list=PLMrJAkhIeNNR20Mz-VpzgfQs5zrYi085m'
+      }
+    ]
+  },
+  {
+    topic: 'Signals & systems',
+    links: [
+      {
+        title: 'Signals and Systems, Part 1',
+        by: 'MIT OpenCourseWare · RES.6.007 · Lecture 2',
+        url: 'https://www.youtube.com/watch?v=6xaaeop7gJ8'
+      },
+      {
+        title: 'Fourier Analysis',
+        by: 'Steven Brunton',
+        url: 'https://www.youtube.com/watch?v=jNC0jxb0OxE&list=PLMrJAkhIeNNT_Xh3Oy0Y4LTj0Oxo8GqsC'
+      }
+    ]
+  },
+  {
+    topic: 'Machine learning',
+    links: [
+      {
+        title: 'Stanford CS229 · Machine Learning',
+        by: 'Andrew Ng · Fall 2018',
+        url: 'https://www.youtube.com/watch?v=jGwO_UgTS7I&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU'
+      },
+      {
+        title: 'NTU · 機器學習 2021',
+        by: 'Hung-yi Lee (李宏毅) · Taught in Chinese',
+        url: 'https://www.youtube.com/watch?v=Ye018rCVvOo&list=PLJV_el3uVTsMhtt7_Y6sgTHGHp1Vb2P2J'
+      }
+    ]
+  },
+  {
+    topic: 'Neural networks & LLMs',
+    links: [
+      {
+        title: 'Neural Networks: Zero to Hero',
+        by: 'Andrej Karpathy',
+        url: 'https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ'
+      }
+    ]
+  }
+]
 ---
 <Layout title="About">
   <article class="prose single">
@@ -8,5 +117,39 @@ import Layout from '../components/Layout.astro'
     <p>I’m especially interested in robotics, control, machine learning, and computer systems. If you’re studying CS, SSE, CE, or EE and share those interests, you might find these notes useful too.</p>
     <p>Each page shows when I took the course. I’ve organized the schedule, readings, grading rules, and policies from that semester’s syllabus and left out personal contact details and meeting links. Some courses have a syllabus only.</p>
     <p>Folio is a personal project independent of WashU. Course details can change from one semester to the next.</p>
+    <section aria-labelledby="self-study">
+      <h2 id="self-study">Self-study resources</h2>
+      <p>For self-study, I recommend <a href="https://www.youtube.com/@Eigensteve">Steven Brunton</a> and <a href="https://www.youtube.com/@3blue1brown">3Blue1Brown</a> on YouTube.</p>
+      <dl>
+        {resources.map(({topic, links}) => (
+          <div class="topic">
+            <dt>{topic}</dt>
+            <dd>
+              {links.map(({title, by, url}) => (
+                <a href={url}>
+                  <span>{title}</span>
+                  <small>{by}</small>
+                  <Icon name="ArrowUpRight" size={17}/>
+                </a>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   </article>
 </Layout>
+
+<style>
+  dl{margin:22px 0 0;font-size:1rem;line-height:1.45}
+  .topic{display:grid;grid-template-columns:12rem 1fr;gap:24px;border-top:1px solid var(--line);padding:10px 0}
+  dt{font-weight:650;padding-top:7px}
+  dd{margin:0;min-width:0}
+  dd a{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;padding:7px 0;text-decoration:none;font-weight:550}
+  dd small{grid-column:1;font-size:.9rem;color:var(--quiet);font-weight:400}
+  dd a :global(.icon){grid-column:2;grid-row:1/3}
+  dd a:hover span,dd a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:650px){
+    .topic{grid-template-columns:1fr;gap:2px}
+  }
+</style>
