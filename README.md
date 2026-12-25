@@ -1,6 +1,6 @@
 # Folio · WashU Course Notes
 
-我在 WashU 修过的高阶课程和人文社科选修课的记录与笔记。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
+我在 WashU 的课程记录和笔记，包括 CSE 和 ESE 课程、数学和统计基础课，以及我感兴趣的人文社科课程。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
 
 ## 本地运行
 
@@ -30,7 +30,7 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分。art 可选 network、bell、tree、cube、sets、scatter。
 
-用 `category: Upper-level` 或 `category: Humanities & social sciences` 指定选修分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
+用 `category: Foundational`、`category: Upper-level` 或 `category: Humanities & social sciences` 指定课程分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
 
 笔记可用 `section` 分组，组内按 `order` 排序。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。ESE 4170 的笔记仍为 AI 示例，替换后删掉相应文件的 `sample: true`，同步更新 `src/pages/about.astro`。
 

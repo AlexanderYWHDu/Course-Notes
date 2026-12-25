@@ -9,7 +9,7 @@ const common = z.object({
   sample: z.boolean().default(false),
   draft: z.boolean().default(false)
 })
-const category = z.enum(['Upper-level', 'Humanities & social sciences'])
+const category = z.enum(['Foundational', 'Upper-level', 'Humanities & social sciences'])
 const guides = defineCollection({
   loader: glob({ base, pattern: '*/guide.md' }),
   schema: common.extend({

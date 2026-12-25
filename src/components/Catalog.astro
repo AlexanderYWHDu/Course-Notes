@@ -9,12 +9,13 @@ const courses = await library()
 const depts = [...new Set(courses.map(c => c.dept))].sort()
 const categories = [...new Set(courses.flatMap(c => c.category))].sort().reverse()
 const title = saved ? 'Saved courses' : 'Course Notes'
+const intro = saved ? 'Your bookmarks on this browser.' : 'My notes and syllabi from WashU courses in CSE and ESE, as well as fundamental math and statistics courses and interesting humanities and social science classes.'
 ---
-<Layout title={title}>
+<Layout title={title} description={intro}>
   <section class="intro">
     <div>
       <h1>{title}</h1>
-      <p>{saved ? 'Your bookmarks on this browser.' : 'My notes and syllabi from upper-level courses and electives in the humanities and social sciences at WashU.'}</p>
+      <p>{intro}</p>
     </div>
     <label class="search">
       <Icon name="Search" size={21}/>
