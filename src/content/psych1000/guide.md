@@ -8,7 +8,11 @@ term: Spring 2026
 summary: "Sections 01 and 02 · 3 credits"
 ---
 
-**Emily Cohen-Shikora** teaches Units 1 and 2. **Renee Thompson** teaches Unit 3. Both sections meet Monday, Wednesday and Friday. The course uses Canvas, iClicker and *Achieve Psychology*, 14th edition.
+**Professor: Emily Cohen-Shikora** · Units 1 and 2
+
+**Professor: Renee Thompson** · Unit 3
+
+Both sections meet Monday, Wednesday and Friday. The course uses Canvas, iClicker and *Achieve Psychology*, 14th edition.
 
 Section 01 meets at 10–10:50 am in Wrighton 300. Section 02 meets at noon in Hillman 70. Page 1 prints “12–12:50 am” for Section 02, while the attendance instructions on page 4 specify 12 pm. Lectures, iClicker questions and exams are in person. Slides are posted before class and lectures are not recorded.
 
@@ -37,7 +41,7 @@ The grading table totals **171 points**. The paragraph above it says 172. The fo
 
 These daily readings follow pages 9–11 of the January 12 revision. The unit overview also mentions Modules 31 and 56, but the daily calendar lists no separate reading for either. Canvas carries revisions.
 
-### Unit 1 · Emily Cohen-Shikora
+### Unit 1 · Professor: Emily Cohen-Shikora
 
 | Date | Class topic | Textbook modules and deadlines |
 | --- | --- | --- |
@@ -57,7 +61,7 @@ These daily readings follow pages 9–11 of the January 12 revision. The unit ov
 | Feb 11 | Aging | 17 · Adulthood |
 | Feb 13 | **Exam 1** | In class |
 
-### Unit 2 · Emily Cohen-Shikora
+### Unit 2 · Professor: Emily Cohen-Shikora
 
 | Date | Class topic | Textbook modules and deadlines |
 | --- | --- | --- |
@@ -77,7 +81,7 @@ These daily readings follow pages 9–11 of the January 12 revision. The unit ov
 | Mar 23 | Intelligence, continued | 30 · Intelligence Assessment and Dynamics |
 | Mar 25 | **Exam 2** | In class |
 
-### Unit 3 · Renee Thompson
+### Unit 3 · Professor: Renee Thompson
 
 | Date | Class topic | Textbook modules and deadlines |
 | --- | --- | --- |

@@ -8,7 +8,9 @@ category: Upper-level
 summary: "In person · 9 modules · 3 Python programming sessions"
 ---
 
-**Dr. Jinsong Zhang** · Electrical & Systems Engineering
+**Professor: Jinsong Zhang** · Electrical & Systems Engineering
+
+**Study notes** · [Modules 1–9](/courses/ese4170/module-guide/#contents) · [Calculation guide](/courses/ese4170/quick-reference/) · [14 practice questions](/courses/ese4170/quick-reference/#short-diagnostic-problems)
 
 ## Course description
 

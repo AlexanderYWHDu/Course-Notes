@@ -23,12 +23,28 @@ test('semester labels and detailed calendars are published without private files
     assert.ok(home.split('data-slug="'+slug+'"')[1].split('</article>')[0].includes(term),slug)
     const page = read('dist/courses/'+slug+'/index.html')
     assert.ok(page.includes(term) && page.includes('class="calendar-link"'),slug)
+    assert.equal((page.match(/<strong>Professor: [^<]+<\/strong>/g) ?? []).length, slug==='psych1000' ? 2 : 1, slug)
     assert.doesNotMatch(page,/Sample material|zoom\.us|[\w.+-]+@\w+\.edu/i)
     for (const text of readings) assert.ok(item.text.includes(text),text)
     for (const note of item.notes) assert.ok(read(join('dist',note.url,'index.html')).includes(term),note.url)
     assert.ok(!readdirSync('dist',{recursive:true}).some(f=>f.endsWith(slug+'.pdf')))
   }
   assert.ok(!existsSync('dist/private'))
+})
+
+test('ESE 4170 links the 16 notes in module order and includes all review problems and answers', () => {
+  const { notes } = index.find(course => course.slug === 'ese4170')
+  const guide = read('dist/courses/ese4170/module-guide/index.html')
+  const rows = guide.split('id="contents"')[1].split('<tbody>')[1].split('</tbody>')[0]
+  const links = [...rows.matchAll(/href="([^"]+)"/g)].map(m => m[1])
+  assert.equal(links.length, 17)
+  assert.deepEqual(links, notes.slice(1).map(n => n.url))
+  assert.deepEqual([...new Set([...rows.matchAll(/<td>Module (\d) ·/g)].map(m => m[1]))], [...'123456789'])
+  const review = read('dist/courses/ese4170/quick-reference/index.html')
+  for (const id of ['short-diagnostic-problems', 'answers']) {
+    const list = review.split('id="'+id+'"')[1].split('</ol>')[0]
+    assert.equal(list.match(/<li>/g)?.length,14,id)
+  }
 })
 
 test('SDS 4010 maps all 40 lectures to the numbered chapters', () => {

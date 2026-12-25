@@ -8,7 +8,7 @@ term: Fall 2026
 summary: "Section 04 · 3 units"
 ---
 
-**Matthew Barros** · Tuesdays and Thursdays, 1:00–2:20 pm · Somers 251
+**Professor: Matthew Barros** · Tuesdays and Thursdays, 1:00–2:20 pm · Somers 251
 
 ## Course description
 

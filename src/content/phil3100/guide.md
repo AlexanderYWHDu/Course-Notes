@@ -8,7 +8,7 @@ term: Fall 2026
 summary: "Section 02 · October 26 revision"
 ---
 
-**James Gulledge** · Mondays and Wednesdays, 5:30–6:50 pm · Somers 249
+**Professor: James Gulledge** · Mondays and Wednesdays, 5:30–6:50 pm · Somers 249
 
 ## Course description
 

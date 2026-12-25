@@ -8,7 +8,7 @@ category: Upper-level
 summary: "Section 02 · SDS 4010 / SDS 5010 · 3 credits"
 ---
 
-**Vasileios (Bill) Katsianos** · Monday, Wednesday and Friday, 2:00–2:50 pm · Busch Hall 100
+**Professor: Vasileios (Bill) Katsianos** · Monday, Wednesday and Friday, 2:00–2:50 pm · Busch Hall 100
 
 **Study notes** · [18 chapters](/courses/sds4010/lecture-map/#chapters) · [40-lecture map](/courses/sds4010/lecture-map/#lecture-map) · [Worked review](/courses/sds4010/worked-review/)
 

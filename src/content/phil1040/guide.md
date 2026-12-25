@@ -9,7 +9,7 @@ term: Fall 2025
 summary: "Section 01 · 3 credits"
 ---
 
-**Dr. Christopher Colacchia** · Tuesdays and Thursdays, 4:00–5:20 pm · Somers 251
+**Professor: Christopher Colacchia** · Tuesdays and Thursdays, 4:00–5:20 pm · Somers 251
 
 [My 25 reading reflections](#course-notes) follow the reading calendar. Each date refers to the class discussion.
 
