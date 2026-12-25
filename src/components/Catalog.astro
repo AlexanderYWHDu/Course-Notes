@@ -14,7 +14,7 @@ const title = saved ? 'Saved courses' : 'Course Notes'
   <section class="intro">
     <div>
       <h1>{title}</h1>
-      <p>{saved ? 'Your bookmarks on this browser.' : 'I focus on CS and ESE electives in robotics, machine learning, control, and computer systems. I also share my picks in the humanities and social sciences.'}</p>
+      <p>{saved ? 'Your bookmarks on this browser.' : 'My notes and syllabi from upper-level courses and electives in the humanities and social sciences at WashU.'}</p>
     </div>
     <label class="search">
       <Icon name="Search" size={21}/>
@@ -26,8 +26,8 @@ const title = saved ? 'Saved courses' : 'Course Notes'
     <div class="filters" role="group" aria-label="Department">
       {['All courses', ...depts].map((d,i) => <button data-filter={i ? d : ''} aria-pressed={i===0} aria-label={d}>{i ? d : <>All<span> courses</span></>}</button>)}
     </div>
-    <select aria-label="Elective category" id="category">
-      <option value="">All electives</option>
+    <select aria-label="Course category" id="category">
+      <option value="">All categories</option>
       {categories.map(category => <option>{category}</option>)}
     </select>
     <div class="switch" role="group" aria-label="Course layout">

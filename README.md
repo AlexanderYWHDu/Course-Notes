@@ -1,6 +1,6 @@
 # Folio · WashU Course Notes
 
-独立的英文课程指南与笔记站。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
+我在 WashU 修过的高阶课程和人文社科选修课的记录与笔记。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
 
 ## 本地运行
 

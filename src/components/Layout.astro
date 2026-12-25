@@ -3,7 +3,7 @@ import '@fontsource-variable/dm-sans/index.css'
 import '@fontsource-variable/source-serif-4/index.css'
 import '../styles/site.css'
 import Icon from './Icon.astro'
-const { title, description = 'A WashU elective guide for CS, SSE, and CE majors, with CS and ESE course notes and recommendations in the humanities and social sciences.' } = Astro.props
+const { title, description = 'A personal record of the courses I’ve taken at WashU, with syllabi, reading lists, study notes, and practice questions.' } = Astro.props
 const path = Astro.url.pathname
 ---
 <!doctype html>
@@ -13,6 +13,7 @@ const path = Astro.url.pathname
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Folio</title>
     <meta name="description" content={description} />
+    <meta property="og:description" content={description} />
     <link rel="icon" href="/folio.svg" />
     <script is:inline>
       try {
@@ -36,7 +37,7 @@ const path = Astro.url.pathname
     </div></header>
     <main class="wrap" id="main"><slot/></main>
     <footer class="wrap">
-      <span>Folio · Independent notes for WashU students</span>
+      <span>Folio · My course notes at WashU</span>
       <a href="/about/">About these notes</a>
     </footer>
     <script>
