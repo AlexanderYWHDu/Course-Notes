@@ -1,17 +1,19 @@
 # Folio · WashU Course Notes
 
-我在 WashU 的课程记录和笔记，包括 CSE 和 ESE 课程、数学和统计基础课，以及我感兴趣的人文社科课程。Astro 在构建时把 Markdown 转成静态页面，KaTeX 排版公式，Shiki 高亮代码。搜索索引在首次输入时加载。收藏、主题、布局保存在当前浏览器。
+My course record and notes at WashU, covering CSE and ESE courses, foundational math and statistics, and the humanities and social science classes that interest me.
 
-## 本地运行
+Astro builds the Markdown into static pages, KaTeX typesets the math and Shiki highlights the code. The search index loads the first time someone types in the search box. Saved courses, theme and layout are stored in the browser.
 
-使用 Node.js 24 和 npm。第一次运行 `npm ci`，随后运行 `npm run dev`。按终端提示打开本地地址。
+## Run locally
 
-- `npm test` 生成网站并检查站内链接、搜索索引和草稿。
-- `npm run preview` 预览上一次构建的 dist 目录。
+You need Node.js 24 and npm. Run `npm ci` once, then `npm run dev`, and open the local address shown in the terminal.
 
-## 添加笔记
+- `npm test` builds the site and checks internal links, the search index and drafts.
+- `npm run preview` serves the last build from `dist`.
 
-在 `src/content/<课程目录>/notes/` 新增 Markdown。可以复制 [写作模板](src/content/ese4170/notes/writing-template.md)，重命名为小写英文短横线文件名，例如 `lecture-03.md`。修改开头的标题和顺序。发布前移除 `draft: true`。
+## Add a note
+
+Create a Markdown file in `src/content/<course>/notes/`. You can copy the [writing template](src/content/ese4170/notes/writing-template.md). Name the file in lowercase English with hyphens, such as `lecture-03.md`, then set its title and order. Remove `draft: true` when it is ready to publish.
 
 ```md
 ---
@@ -24,20 +26,52 @@ order: 3
 A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 ```
 
-用 `$...$` 和 `$$...$$` 写行内或独立公式。代码用带语言名的围栏。例题解答可用模板里的 details 折叠块。图片可以放在 `public/images/`，使用 `![图示](/images/plot.svg)` 引用。
+- **Math.** Use `$...$` for inline formulas and `$$...$$` for display formulas.
+- **Code.** Use fenced blocks with a language name.
+- **Solutions.** Use the collapsible `details` block from the template.
+- **Images.** Put them in `public/images/` and reference them as `![Plot](/images/plot.svg)`.
+- **Sections.** Set `section` to group notes. Notes within a section are sorted by `order`. When several sections share a prefix, as in `Unit 2 · Sleep`, the sidebar places them under one heading.
 
-## 添加课程
+The headings of a page form its table of contents.
 
-复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分，同一院系共用一种颜色，新院系的颜色加在 [site.css](src/styles/site.css) 的 `data-dept` 规则里，没加时显示灰蓝色。首页先列 CSE、ESE、MATH、SDS，其余院系按字母排列，院系内按 `order` 排序。art 可选 network、bell、tree、cube、sets、scatter。
+## Add a course
 
-用 `category` 指定课程分类，可选值和菜单顺序在 [categories.ts](src/lib/categories.ts) 里，暂时没有课程的分类也会显示。一门课可以同时填写几类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language、heap、matrix、numbers、intervals、market、cycle、scales 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
+Copy an existing [course guide](src/content/ese4170/guide.md) into a new folder, such as `src/content/ese3510/guide.md`. The folder name sets the URL and identifies saved courses. Replace the body and update these fields:
 
-[学期页面](src/pages/semesters.astro) 按 `term` 自动列出所有课程。还没有大纲的课程写在 [semesters.ts](src/lib/semesters.ts) 的 `unpublished` 里，页面上不带链接，添加同代码的大纲后自动换成链接。
+| Field | Purpose |
+| --- | --- |
+| `code` | Course code. The part before the space is the department. |
+| `title`, `summary` | Shown at the top of the course page. The title also appears on the course card. |
+| `term` | Required. The semester taken, such as `Fall 2026`. |
+| `category` | One category or a list of them, as in [PHIL 3100](src/content/phil3100/guide.md). |
+| `order` | Position among courses in the same department. |
+| `art` | Illustration: `network`, `bell`, `tree`, `cube`, `sets`, `scatter`, `brain`, `plato`, `mind`, `language`, `heap`, `matrix`, `numbers`, `intervals`, `market`, `cycle` or `scales`. |
 
-大纲中的教师信息统一写作 `**Professor: 姓名**`。笔记可用 `section` 分组，组内按 `order` 排序。`section` 写成 `Unit 2 · Sleep` 这种“前缀 · 名称”时，前缀相同的分组会在侧栏归到同一个小标题下。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。[ESE 4170](src/content/ese4170/notes/module-guide.md) 按 9 个模块组织 16 篇笔记，另附计算指南及自测题。
+In the body:
 
-**仓库公开。** draft 只隐藏网页和搜索条目，GitHub 仍能看到已提交的源文件。个人草稿可以放在已忽略的 `private/` 下。public 里的文件会全部发布。
+- Write each instructor as `**Professor: Name**`.
+- Name the schedule section `Reading calendar` or `Course calendar`. The page links to it from the top.
+- A course with only a syllabus does not need a `notes` folder.
 
-## 部署
+### Where courses appear
 
-Vercel 构建命令为 `npm run build`，输出目录为 `dist`，无需数据库或密钥。连接 GitHub 后，推送 main 会更新生产站点。在提交前运行测试并检查 Git 暂存区。
+- **Home page.** CSE, ESE, MATH and SDS come first, followed by the other departments in alphabetical order.
+- **Colors.** Courses in a department share a color, set by the `data-dept` rules in [site.css](src/styles/site.css). A department without a rule is shown in blue-gray.
+- **Categories.** [categories.ts](src/lib/categories.ts) holds the available values and their menu order. Categories without courses still appear in the menu.
+- **Semesters.** The [semesters page](src/pages/semesters.astro) lists every course by `term`. Courses without a syllabus go in the `unpublished` list in [semesters.ts](src/lib/semesters.ts) and appear without a link. Adding a guide with the same code turns the entry into a link.
+
+### Examples
+
+- [PSYCH 1000](src/content/psych1000/guide.md) groups its notes by unit and topic.
+- [SDS 4010](src/content/sds4010/notes/lecture-map.md) has 18 chapters and a map of 40 lectures.
+- [ESE 4170](src/content/ese4170/notes/module-guide.md) arranges 16 notes in 9 modules, with a calculation guide and practice questions.
+
+## Privacy
+
+**This repository is public.** `draft` only hides a page from the site and its search. Committed source files are still visible on GitHub, and everything in `public/` is published.
+
+Keep personal drafts, original course materials and redacted PDFs in `private/`, which Git ignores.
+
+## Deployment
+
+Vercel runs `npm run build` and serves `dist`. No database or secrets are needed. Once the project is connected to GitHub, each push to `main` updates the live site. Run the tests and review the staged files before committing.
