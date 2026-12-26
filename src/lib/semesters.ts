@@ -6,7 +6,7 @@ const unpublished = [
   {code: 'CWP 1508', title: 'College Writing: Technology & Selfhood', term: 'Fall 2025'},
   {code: 'MATH 2130', title: 'Calculus III', term: 'Fall 2025'}
 ]
-type Entry = Pick<Course, 'code' | 'title' | 'term'> & Partial<Pick<Course, 'url' | 'art' | 'notes'>>
+type Entry = Pick<Course, 'code' | 'title' | 'term'> & Partial<Pick<Course, 'url' | 'notes'>>
 
 const seasons = ['Spring', 'Summer', 'Fall', 'Winter']
 function rank(term: string) {

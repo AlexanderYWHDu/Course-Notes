@@ -12,9 +12,9 @@ const terms = await semesters()
       <section>
         <h2>{term}</h2>
         <ul>
-          {courses.map(({code, title, url, art, notes}) => {
+          {courses.map(({code, title, url, notes}) => {
             const Row = url ? 'a' : 'div'
-            return <li data-art={art}><Row class="row" href={url}>
+            return <li data-dept={code.split(' ')[0]}><Row class="row" href={url}>
               <span class="code">{code}</span>
               <span class="name">{title}</span>
               {url && <small>{notes?.length ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Syllabus'}</small>}
@@ -39,7 +39,6 @@ const terms = await semesters()
   .code{justify-self:start}
   .name{font-weight:550;line-height:1.4}
   div.row .name{font-weight:400;color:var(--quiet)}
-  li:not([data-art]) .code{color:var(--quiet);background:var(--hover)}
   small{font-size:.88rem;color:var(--quiet);white-space:nowrap}
   .row :global(.icon){color:var(--quiet)}
   @media(max-width:760px){

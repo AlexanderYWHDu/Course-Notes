@@ -48,7 +48,7 @@ if (!note && c.notes.length) contents.push({depth:2, slug:'course-notes', text:n
 const hasContents = contents.length > 1
 ---
 <Layout title={title + ' · ' + c.code} description={note ? note.title + ' · ' + c.title : c.summary}>
-  <div class="reader" data-art={c.art}>
+  <div class="reader" data-dept={c.dept}>
     <aside>
       <a class="back" href="/"><Icon name="ChevronLeft" size={16}/>All courses</a>
       <div class="course-label"><span class="code">{c.code}</span><Save course={c}/></div>

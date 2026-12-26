@@ -55,25 +55,17 @@ kbd{font:500 .9rem/1.5 monospace;border:1px solid var(--line);padding:0 8px;bord
 .switch button{height:31px;color:var(--quiet);border-radius:6px}
 .switch button[aria-pressed=true]{background:var(--hover);color:var(--blue)}
 .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-[data-art=network]{--accent:#295eae}
-[data-art=brain]{--accent:#814a97}
-[data-art=plato]{--accent:#9d5224}
-[data-art=mind]{--accent:#275e9e}
-[data-art=language]{--accent:#a03f65}
-[data-art=bell]{--accent:#007d6c}
-[data-art=tree]{--accent:#7752b7}
-[data-art=cube]{--accent:#b25923}
-[data-art=sets]{--accent:#a24671}
-[data-art=scatter]{--accent:#147793}
-[data-art=heap]{--accent:#4b55b8}
-[data-art=matrix]{--accent:#7752b7}
-[data-art=numbers]{--accent:#a24671}
-[data-art=intervals]{--accent:#147793}
-[data-art=market]{--accent:#3f7a35}
-[data-art=cycle]{--accent:#8a6410}
-[data-art=scales]{--accent:#a5463b}
-[data-art]{--color:var(--accent)}
-[data-theme=dark] [data-art]{--color:color-mix(in srgb,var(--accent),white 54%)}
+[data-dept]{--accent:#53647a;--color:var(--accent)}
+[data-dept=CSE]{--accent:#4b55b8}
+[data-dept=ESE]{--accent:#1f66ad}
+[data-dept=MATH]{--accent:#7b4fb0}
+[data-dept=SDS]{--accent:#007d6c}
+[data-dept=ECON]{--accent:#8a6410}
+[data-dept=LING]{--accent:#a03f65}
+[data-dept=PHIL]{--accent:#9d5224}
+[data-dept=PSYCH]{--accent:#8a4596}
+[data-dept=SOC]{--accent:#4c7a35}
+[data-theme=dark] [data-dept]{--color:color-mix(in srgb,var(--accent),white 54%)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;position:relative;padding:24px;display:flex;flex-direction:column;align-items:start;min-height:213px;box-shadow:0 2px 4px #20365904;transition:border-color .18s,box-shadow .18s}
 .card:hover{border-color:color-mix(in srgb,var(--color) 50%,var(--line));box-shadow:0 5px 15px #223e6010}
 .code{font-size:.84rem;letter-spacing:.015em;color:var(--color);background:color-mix(in srgb,var(--color) 10%,transparent);font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap}
