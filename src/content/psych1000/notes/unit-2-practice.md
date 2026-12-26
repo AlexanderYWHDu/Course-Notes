@@ -1,7 +1,7 @@
 ---
 title: "Unit 2 · Practice questions"
-section: "Practice sets"
-order: 12
+section: "Unit 2 · Review"
+order: 24
 ---
 
 > Answer each question before opening the explanation. This set covers all of Unit 2.
@@ -148,18 +148,18 @@ The modern view holds that sleep *actively* strengthens memories through hippoca
 
 ---
 
-**Q9.** A professional basketball team flies from Los Angeles to New York for an evening game. According to circadian rhythm research, this travel:
+**Q9.** A professional basketball team flies from New York to Los Angeles for an evening game. According to circadian rhythm research, this travel:
 
 - A) Has no effect on performance
-- B) Is beneficial because eastward travel aligns with the body clock
-- C) Is detrimental because traveling east forces the body to perform earlier than its internal clock
+- B) Is beneficial because westward travel aligns with the body clock
+- C) Is detrimental because the game falls late at night on the body's internal clock
 - D) Only affects sleep quality, not athletic performance
 
 <details>
 <summary>Show answer</summary>
 
-**C) Is detrimental because traveling east forces the body to perform earlier than its internal clock**
-Traveling east is generally more detrimental than traveling west for athletic performance due to circadian disadvantage.
+**C) Is detrimental because the game falls late at night on the body's internal clock**
+The body clock is still on New York time, three hours ahead. For evening games, teams traveling west are generally at a greater circadian disadvantage than teams traveling east.
 
 </details>
 

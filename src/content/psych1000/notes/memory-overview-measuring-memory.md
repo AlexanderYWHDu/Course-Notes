@@ -1,7 +1,7 @@
 ---
 title: "Memory Overview & Measuring Memory (★★)"
-section: "Memory encoding"
-order: 43
+section: "Unit 2 · Memory encoding"
+order: 80
 ---
 
 ## Overview Table

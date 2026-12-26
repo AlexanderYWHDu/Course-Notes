@@ -1,7 +1,7 @@
 ---
 title: "Unit 3 · Practice set 2"
-section: "Practice sets"
-order: 14
+section: "Unit 3"
+order: 112
 ---
 
 > A second set of challenging questions covering different angles than Set 1. Answer key is at the bottom.

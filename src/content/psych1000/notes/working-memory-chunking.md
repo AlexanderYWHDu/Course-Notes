@@ -1,7 +1,7 @@
 ---
 title: "Working Memory & Chunking (★★★)"
-section: "Memory encoding"
-order: 45
+section: "Unit 2 · Memory encoding"
+order: 82
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Hypnosis & Meditation (★)"
-section: "Altered states"
-order: 32
+section: "Unit 2 · Altered states"
+order: 50
 ---
 
 ## Overview Table

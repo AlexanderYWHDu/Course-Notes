@@ -1,7 +1,7 @@
 ---
 title: "Sleep Stages & Circadian Rhythms (★★★)"
-section: "Sleep"
-order: 30
+section: "Unit 2 · Sleep"
+order: 40
 ---
 
 ## Overview Table

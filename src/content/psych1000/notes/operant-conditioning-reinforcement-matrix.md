@@ -1,7 +1,7 @@
 ---
 title: "Operant Conditioning & Reinforcement Matrix (★★★)"
-section: "Operant conditioning"
-order: 40
+section: "Unit 2 · Operant conditioning"
+order: 70
 ---
 
 ## Overview Table

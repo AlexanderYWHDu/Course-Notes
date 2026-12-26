@@ -1,7 +1,7 @@
 ---
 title: "Classical Conditioning Basics (★★★)"
-section: "Classical conditioning"
-order: 36
+section: "Unit 2 · Classical conditioning"
+order: 60
 ---
 
 ## Overview Table

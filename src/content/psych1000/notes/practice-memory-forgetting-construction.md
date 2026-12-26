@@ -1,7 +1,7 @@
 ---
 title: "Memory Forgetting & Construction Practice (10 questions)"
-section: "Forgetting and reconstruction"
-order: 54
+section: "Unit 2 · Forgetting and reconstruction"
+order: 103
 ---
 
 ## Related Concepts

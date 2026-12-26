@@ -1,7 +1,7 @@
 ---
 title: "Improving Memory (★★★)"
-section: "Forgetting and reconstruction"
-order: 52
+section: "Unit 2 · Forgetting and reconstruction"
+order: 102
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Unit 2 · Consciousness, learning and cognition"
-section: "Unit reviews"
-order: 2
+section: "Unit 2 · Review"
+order: 20
 ---
 
 ## 8. Consciousness & Attention
@@ -52,7 +52,7 @@ Because attention is limited, humans are functionally blind to non-attended info
 
 ### The Biological Architecture of Sleep
 
-Sleep is a natural, periodic loss of consciousness distinct from coma or anesthesia. It is regulated by **circadian rhythms**, 24-hour cycles of physical and mental changes. The sleep/wake cycle is regulated by **melatonin** production, less light leads to less melatonin produced, thus makes people feel sleepy.
+Sleep is a natural, periodic loss of consciousness distinct from coma or anesthesia. It is regulated by **circadian rhythms**, 24-hour cycles of physical and mental changes. The sleep/wake cycle is regulated by **melatonin**. Darkness increases melatonin production, which makes people feel sleepy, and light suppresses it.
 
 ---
 ### Sleep Stages and Cycles
@@ -72,7 +72,7 @@ REM + slow-wave sleep are critical to cognitive functioning
 
 - **Developmental Changes:** REM sleep drops markedly across life. As humans age, the total time spent in sleep decreases, and the sleep architecture becomes more fragmented.
 
-![Sleep duration and REM sleep from infancy through adulthood](/images/psych1000/unit-2-01.png)
+Newborns sleep about 16 hours a day, and roughly half of that is REM sleep. By old age the total is closer to 6 hours, with REM making up a much smaller share.
 
 - **Regulation:** The suprachiasmatic nucleus in the brain responds to light, signaling the pineal gland to suppress melatonin production during the day.
 - **Chronotypes:** Individuals often fall into categories of "Larks" (morning people) or "Owls" (evening people).
@@ -87,7 +87,7 @@ Research indicates that sleep difficulty is a more significant predictor of poor
 
 - **GPA:** Sleep variability (inconsistent sleep/wake times) is a significant negative predictor of GPA.
 - **Well-being:** Average weekly sleep quantity correlates positively with happiness and negatively with anxiety.
-- **Athletic Performance:** Travel across time zones creates "circadian disadvantage." Traveling east is generally more detrimental to sports performance than traveling west.
+- **Athletic Performance:** Travel across time zones creates "circadian disadvantage." For evening games, traveling west is generally more detrimental to performance than traveling east.
 
 #### The Functions of Sleep
 
@@ -197,9 +197,7 @@ Classical (Pavlovian) conditioning involves learning to expect and prepare for s
 - **Conditioned Stimulus (CS):** A previously neutral stimulus that, after association with a US, triggers a response.
 - **Conditioned Response (CR):** A learned response to a previously neutral stimulus.
 
-![Stimulus and response labels before, during and after conditioning](/images/psych1000/unit-2-03.png)
-
-![The stages of classical conditioning with a tone and food](/images/psych1000/unit-2-02.png)
+![Before conditioning, food (US) produces salivation (UR) and a tone (NS) produces none. During conditioning the tone is paired with food. Afterward the tone (CS) alone produces salivation (CR).](/images/psych1000/classical-conditioning.svg)
 
 #### Stages of Conditioning
 
@@ -207,7 +205,7 @@ Classical (Pavlovian) conditioning involves learning to expect and prepare for s
 - **Extinction:** The diminishing of a CR when the US no longer follows the CS.
 - **Spontaneous Recovery:** The reappearance of an extinguished CR after a pause.
 
-![Acquisition, extinction, a pause and spontaneous recovery](/images/psych1000/unit-2-04.png)
+![Schematic of the conditioned response rising during acquisition, falling during extinction, and partly returning after a pause](/images/psych1000/extinction-recovery.svg)
 
 - **Generalization:** The tendency for stimuli similar to the CS to elicit similar responses (e.g., Little Albert fearing all white, fluffy objects after being conditioned to fear a white rat).
 - **Discrimination:** The learned ability to distinguish between a CS and other irrelevant stimuli.
@@ -268,7 +266,7 @@ Punishment is often "tricky" because:
 - And the role of cognition and mental processes
 -  “Latent learning”
 
-![Maze errors change when the previously unrewarded group receives food](/images/psych1000/unit-2-05.png)
+![Schematic of maze errors by day. Errors drop sharply once the group that had no reward starts receiving food on day 11.](/images/psych1000/latent-learning.svg)
 
 #### Influences and Constraints on Learning
 
@@ -315,7 +313,7 @@ The memory system operates through a progression of information from external ev
 | **Capacity** | Large                          | Limited: 7 ± 2 "chunks"                          | Very large                                    |
 | **Function** | Brief buffer for sensory input | Active workspace for incoming and retrieved info | Archive of knowledge, skills, and experiences |
 
-![Information flows through sensory, working and long-term memory](/images/psych1000/unit-2-07.png)
+![External events enter sensory memory. Attention moves information into working memory, encoding moves it into long-term memory, and retrieval brings it back. Automatic processing goes from sensory memory to long-term memory directly.](/images/psych1000/memory-model.svg)
 
 #### Sensory Memory
 
@@ -331,8 +329,6 @@ Modern psychology distinguishes between a passive buffer (STM) and an active wor
 - **The "Magical Number":** Miller (1956) identified the capacity of STM as approximately **7 ± 2 items**.
 - **Chunking**: an item = a chunk. Chunking (+ mnemonics) might be nearly unlimited based on the method of loci. It allows a person to store more total information by grouping related items together. **PAO (Person–Action–Object) system**, where every two-digit number is processed as a single image (e.g., "14" becomes "Taylor Swift – singing – microphone"). By turning long sequences of numbers into single, vivid images, they can place these "chunks" into a mental "memory palace" for later retrieval.
 - **Two-Track Mind:** Memory involves parallel processing. While we consciously attend to limited information (**Selective Attention**), other data is processed outside our awareness (**Unconscious Processing**).
-
-![Automatic processing and selective attention in the memory model](/images/psych1000/unit-2-08.png)
 
 - **Duration:** Without active rehearsal, information in this stage is transient and typically lasts less than 30 seconds.
 
@@ -360,7 +356,7 @@ How information is initially encoded significantly dictates the success of later
     - **Primacy Effect:** Better recall for items at the beginning of a list (linked to long-term memory).  <mark>Delayed test or immediate counting task: only primacy effect.</mark>
     - **Recency Effect:** Better recall for items at the end of a list (linked to working memory).
 
-![Serial position curve with primacy and recency effects](/images/psych1000/unit-2-09.png)
+![Schematic serial position curve. Recall is high for the first items, lowest in the middle, and high again for the last items.](/images/psych1000/serial-position.svg)
 
 --------------------------------------------------------------------------------
 
@@ -388,13 +384,9 @@ Processed in the **cerebellum** and **basal ganglia**, these memories are formed
 - We can use Motor and Cognitive Skills and Classical Conditioning without being able to articulate them.
 - **Priming:** The unconscious activation of associations in memory.
 
-![Implicit and explicit memory systems and related brain structures](/images/psych1000/unit-2-06.png)
-
 **Biological Insights**
 
 - **The Role of Sleep:** The **Hippocampus** acts as a temporary "loading dock" for event files before they are transferred to the cortex for permanent storage, a process called **consolidation** that occurs during sleep.
-
-![Consolidation and the roles of hippocampus and cortex](/images/psych1000/unit-2-10.png)
 
 - **Emotional Memory:** The **Amygdala** boosts memory processing during stressful or emotional times. This results in **Flashbulb Memories**—vivid memories of emotionally significant events. While these feel highly accurate, they remain subject to decay and forgetting.
 - **Clinical Case Studies:** Patients like **HM** and **Clive Wearing** suffered **severe anterograde amnesia** (inability to form new LTMs) due to hippocampal damage. While they could perform working memory tasks and showed intact **procedural/implicit learning** (e.g., improving at a mirror-drawing task), they had no conscious memory of having performed the tasks before.
@@ -406,8 +398,6 @@ Processed in the **cerebellum** and **basal ganglia**, these memories are formed
 The success of retrieval is largely determined by the overlap between the conditions at the time of encoding and the conditions at the time of recall.
 
 - **Encoding Specificity Principle:** Information is better remembered if the cues available at retrieval match the cues that were present during encoding.
-
-![Overlap of encoding and retrieval operations](/images/psych1000/unit-2-11.png)
 
 - **Context-Dependent Memory:** External environment cues (e.g., scoring higher on a test when taken in the same environment where the material was studied).
 - **State-Dependent Memory:** Internal environment cues, including mood-congruent memory. Research shows that being in the same physiological state (e.g., sober vs. intoxicated) during both study and testing improves recall compared to mismatched states.
@@ -432,7 +422,7 @@ Daniel L. Schacter categorizes memory failures into seven "sins," all of which e
 
 1. **Misattribution:** Attributing a memory or idea to the wrong source (e.g., source memory confusion or false memories).
 
-![A list of associated words can prompt recognition of an absent word](/images/psych1000/unit-2-12.png)
+	Roediger and McDermott (1995) had people study lists of related words such as *bed*, *rest*, *tired* and *dream*. Many later recognized *sleep*, the related word that was never on the list.
 
 2. **Suggestibility:** The implantation of memories resulting from misinformation or suggestion.
 	The work of Loftus and Palmer (1974) illustrates how leading questions can alter memory. In a study of car accident recall, the verb used to describe the crash significantly impacted speed estimates and the false recall of physical evidence
@@ -445,7 +435,7 @@ Daniel L. Schacter categorizes memory failures into seven "sins," all of which e
 
 **Verisimilitude** ("truth-seeming"): the appearance of fluent, verbatim episodic memories as being true, which can be highly persuasive yet inaccurate.
 
-![Changes in true and false memory strength over time](/images/psych1000/unit-2-13.png)
+![Schematic of memory strength over time. True memories weaken through forgetting, while false memories can strengthen through exposure after the event.](/images/psych1000/true-false-memory.svg)
 
 - Flashbulb memories
 - In court: recollections at trials are substantive evidence, recollections from the initial test are hearsay (and thus irrelevant, not considered)
@@ -597,7 +587,7 @@ Kids start to become “native listeners”
 
 **Grammar:**
 
-![Grammar performance by age of immigration and second-language learning](/images/psych1000/unit-2-14.png)
+People who immigrated by about age 7 scored close to native speakers on a grammar test of their second language. Scores fell steadily with later arrival, to roughly 75% correct for those who arrived at 17–39.
 
 --------------------------------------------------------------------------------
 
@@ -627,7 +617,10 @@ Psychologists have proposed several frameworks to explain how intellectual abili
     - **Creative:** Producing novel and valuable ideas (divergent thinking).
     - **Practical:** "Street smarts" and the ability to handle everyday tasks.
 
-![General and specific predictors of success](/images/psych1000/unit-2-15.png)
+Two points can run against intuition.
+
+- Different kinds of intelligence tend to correlate positively, and general factors predict success well.
+- Non-academic factors and factors specific to a culture or situation also predict success.
 
 ---
 ### The History and Measurement of Intelligence

@@ -1,7 +1,7 @@
 ---
 title: "Observational Learning (★★)"
-section: "Operant conditioning"
-order: 39
+section: "Unit 2 · Operant conditioning"
+order: 72
 ---
 
 ## Overview Table

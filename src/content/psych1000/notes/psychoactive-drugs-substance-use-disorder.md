@@ -1,7 +1,7 @@
 ---
 title: "Psychoactive Drugs & Substance Use Disorder (★★★)"
-section: "Altered states"
-order: 33
+section: "Unit 2 · Altered states"
+order: 51
 ---
 
 ## Overview Table

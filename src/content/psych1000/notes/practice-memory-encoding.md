@@ -1,7 +1,7 @@
 ---
 title: "Memory Encoding Practice (10 questions)"
-section: "Memory encoding"
-order: 46
+section: "Unit 2 · Memory encoding"
+order: 83
 ---
 
 ## Related Concepts

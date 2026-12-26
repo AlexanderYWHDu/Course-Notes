@@ -1,7 +1,7 @@
 ---
 title: "Seven Sins of Memory (★★★)"
-section: "Forgetting and reconstruction"
-order: 53
+section: "Unit 2 · Forgetting and reconstruction"
+order: 100
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Long-Term Memory Types (★★★)"
-section: "Storage and retrieval"
-order: 49
+section: "Unit 2 · Storage and retrieval"
+order: 91
 ---
 
 ## Overview Table

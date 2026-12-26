@@ -1,7 +1,7 @@
 ---
 title: "Inattentional & Change Blindness (★★)"
-section: "Consciousness and attention"
-order: 26
+section: "Unit 2 · Consciousness and attention"
+order: 32
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Classical Conditioning Practice (10 questions)"
-section: "Classical conditioning"
-order: 38
+section: "Unit 2 · Classical conditioning"
+order: 63
 ---
 
 ## Related Concepts

@@ -1,7 +1,7 @@
 ---
 title: "Pavlov's Processes — Acquisition to Discrimination (★★★)"
-section: "Classical conditioning"
-order: 37
+section: "Unit 2 · Classical conditioning"
+order: 61
 ---
 
 ## Overview Table

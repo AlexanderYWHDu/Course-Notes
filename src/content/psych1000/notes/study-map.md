@@ -1,7 +1,7 @@
 ---
-title: "PSYCH1000 Unit 2 Study Map"
-section: "Study tools"
-order: 20
+title: "Study map"
+section: "Unit 2 · Review"
+order: 21
 ---
 
 ## Overview
@@ -13,7 +13,7 @@ order: 20
 
 ## Topic Map
 
-| Section | Module | Source | Notes |
+| Section | Module | Lecture date | Notes |
 |---------|--------|--------|-------|
 | Consciousness & Disorders | 8 | 2.16 | [Consciousness & Disorders](/courses/psych1000/consciousness-disorders/), [Attention & Dual Processing](/courses/psych1000/attention-dual-processing/) |
 | Attention, Multitasking, Blindness | 8 | 2.16 | [Attention & Dual Processing](/courses/psych1000/attention-dual-processing/), [Inattentional & Change Blindness](/courses/psych1000/inattentional-change-blindness/) |
@@ -64,45 +64,9 @@ order: 20
 
 ---
 
-## Tag Index
-
-| Tag | Related Topics | Rule |
-|-----|----------------|------|
-| `#consciousness` | Consciousness, disorders, dual processing | Top-level domain |
-| `#attention` | Selective attention, multitasking, inattentional blindness | Sub-domain of consciousness |
-| `#sleep` | Sleep stages, circadian rhythms, sleep functions | Top-level domain |
-| `#sleep-disorders` | Insomnia, narcolepsy, parasomnias | Sub-domain of sleep |
-| `#drugs` | Psychoactive drugs, SUD, tolerance, withdrawal | Top-level domain |
-| `#learning` | General learning concepts | Top-level domain |
-| `#classical-conditioning` | Pavlov, CS/CR, acquisition/extinction | Sub-domain of learning |
-| `#operant-conditioning` | Skinner, reinforcement/punishment matrix | Sub-domain of learning |
-| `#observational-learning` | Bandura, modeling, vicarious reinforcement | Sub-domain of learning |
-| `#memory` | General memory | Top-level domain |
-| `#memory-encoding` | Sensory memory, STM, working memory, LOP | Sub-domain of memory |
-| `#memory-storage` | LTM types, consolidation, hippocampus | Sub-domain of memory |
-| `#memory-retrieval` | Encoding specificity, context/state-dependent | Sub-domain of memory |
-| `#memory-forgetting` | 7 sins, interference, forgetting curve | Sub-domain of memory |
-| `#memory-construction` | False memory, suggestibility, bias | Sub-domain of memory |
-| `#dashboard` | Dashboard/MOC notes | Note-type tag |
-| `#practice` | Practice question files | Note-type tag |
-| `#exam-traps` | Exam trap collection | Note-type tag |
-
-> **Tag rule**: Always attach sub-domain tag WITH its parent domain tag (e.g., `#classical-conditioning #learning`).
-
----
-
 ## Weak Areas
 - Conditioning 4-cell matrix (positive/negative ≠ good/bad) → [Operant Conditioning & Reinforcement Matrix](/courses/psych1000/operant-conditioning-reinforcement-matrix/) → [Exam Traps](/courses/psych1000/exam-traps/)
 - Classical vs. operant: which behavior is voluntary → [Observational Learning](/courses/psych1000/observational-learning/) → [Exam Traps](/courses/psych1000/exam-traps/)
 - 7 sins of memory: which are omission vs. commission → [Seven Sins of Memory](/courses/psych1000/seven-sins-of-memory/) → [Exam Traps](/courses/psych1000/exam-traps/)
 - Proactive vs. retroactive interference direction → [Seven Sins of Memory](/courses/psych1000/seven-sins-of-memory/) → [Exam Traps](/courses/psych1000/exam-traps/)
 - Primacy vs. recency effect: which memory store each relates to → [Levels of Processing & Serial Position](/courses/psych1000/levels-of-processing-serial-position/) → [Exam Traps](/courses/psych1000/exam-traps/)
-
----
-
-## Non-core Topic Policy
-
-| Source | Content | Handling |
-|--------|---------|----------|
-| All PDFs | Course logistics (iClicker, office hours, assignment reminders) | **Excluded** — administrative, not testable |
-| 2.18 | Pittsburgh Sleep Quality Index scoring exercise | **Excluded** — in-class activity, not conceptual content |

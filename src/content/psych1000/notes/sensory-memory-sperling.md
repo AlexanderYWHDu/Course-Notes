@@ -1,7 +1,7 @@
 ---
 title: "Sensory Memory — Sperling (★★)"
-section: "Memory encoding"
-order: 44
+section: "Unit 2 · Memory encoding"
+order: 81
 ---
 
 ## Overview Table

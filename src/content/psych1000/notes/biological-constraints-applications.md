@@ -1,7 +1,7 @@
 ---
 title: "Biological Constraints & Applications (★★)"
-section: "Classical conditioning"
-order: 35
+section: "Unit 2 · Classical conditioning"
+order: 62
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
-title: "PSYCH1000 Unit 2 — Quick Reference"
-section: "Study tools"
-order: 23
+title: "Quick reference"
+section: "Unit 2 · Review"
+order: 22
 ---
 
 ---

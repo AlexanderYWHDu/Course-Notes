@@ -1,7 +1,7 @@
 ---
 title: "Sleep Practice (10 questions)"
-section: "Sleep"
-order: 31
+section: "Unit 2 · Sleep"
+order: 43
 ---
 
 ## Related Concepts
@@ -127,7 +127,7 @@ order: 31
 <details>
 <summary>Show answer</summary>
 
-- **Sleepwalking**: Occurs during **N-REM** sleep; person is NOT dreaming; typically no memory of the event; NOT dangerous to wake them; motor suppression is intact
+- **Sleepwalking**: Occurs during **N-REM** sleep; person is NOT dreaming; typically no memory of the event; NOT dangerous to wake them; movement is possible because the paralysis of REM sleep is absent in N-REM
 - **REM Sleep Behavior Disorder**: Occurs during **REM** sleep; person physically acts out their dreams (speaking, moving, hitting) because normal REM motor paralysis has failed
 
 </details>

@@ -1,7 +1,7 @@
 ---
 title: "Attention & Dual Processing (★★★)"
-section: "Consciousness and attention"
-order: 24
+section: "Unit 2 · Consciousness and attention"
+order: 31
 ---
 
 ## Overview Table

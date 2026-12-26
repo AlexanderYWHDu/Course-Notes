@@ -1,7 +1,7 @@
 ---
-title: "Exam Traps — PSYCH1000 Unit 2"
-section: "Study tools"
-order: 21
+title: "Exam traps"
+section: "Unit 2 · Review"
+order: 23
 ---
 
 > **Purpose**

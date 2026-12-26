@@ -1,7 +1,7 @@
 ---
 title: "Memory Storage & Retrieval Practice (10 questions)"
-section: "Storage and retrieval"
-order: 50
+section: "Unit 2 · Storage and retrieval"
+order: 93
 ---
 
 ## Related Concepts

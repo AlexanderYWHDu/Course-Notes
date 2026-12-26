@@ -1,7 +1,7 @@
 ---
 title: "Consciousness & Disorders (★★★)"
-section: "Consciousness and attention"
-order: 25
+section: "Unit 2 · Consciousness and attention"
+order: 30
 ---
 
 ## Overview Table

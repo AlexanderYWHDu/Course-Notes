@@ -1,7 +1,7 @@
 ---
 title: "Consciousness & Attention Practice (10 questions)"
-section: "Consciousness and attention"
-order: 27
+section: "Unit 2 · Consciousness and attention"
+order: 33
 ---
 
 ## Related Concepts

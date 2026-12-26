@@ -1,7 +1,7 @@
 ---
 title: "Schedules, Punishment Caveats & Shaping (★★)"
-section: "Operant conditioning"
-order: 41
+section: "Unit 2 · Operant conditioning"
+order: 71
 ---
 
 ## Overview Table

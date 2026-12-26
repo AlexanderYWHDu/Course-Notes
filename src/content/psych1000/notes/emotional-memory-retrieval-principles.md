@@ -1,7 +1,7 @@
 ---
 title: "Emotional Memory & Retrieval Principles (★★)"
-section: "Storage and retrieval"
-order: 47
+section: "Unit 2 · Storage and retrieval"
+order: 92
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Sleep Disorders & Dreaming (★★)"
-section: "Sleep"
-order: 28
+section: "Unit 2 · Sleep"
+order: 42
 ---
 
 ## Overview Table

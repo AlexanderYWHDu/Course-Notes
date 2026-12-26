@@ -1,7 +1,7 @@
 ---
 title: "False Memory & Suggestibility (★★★)"
-section: "Forgetting and reconstruction"
-order: 51
+section: "Unit 2 · Forgetting and reconstruction"
+order: 101
 ---
 
 ## Overview Table

@@ -1,7 +1,7 @@
 ---
 title: "Unit 3 · Practice set 1"
-section: "Practice sets"
-order: 13
+section: "Unit 3"
+order: 111
 ---
 
 > Questions are organized by topic. Answer key is at the bottom.

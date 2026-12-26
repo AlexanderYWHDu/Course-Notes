@@ -1,7 +1,7 @@
 ---
 title: "Unit 1 · Research, perception and development"
-section: Unit reviews
-order: 1
+section: "Unit 1"
+order: 10
 ---
 
 The first unit asks how psychologists turn an observation into evidence about the mind. It covers the January 12–February 11 lectures and the first review session. The module order follows the lectures.

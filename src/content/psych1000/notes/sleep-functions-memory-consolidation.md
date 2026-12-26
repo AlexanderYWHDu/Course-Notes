@@ -1,7 +1,7 @@
 ---
 title: "Sleep Functions & Memory Consolidation (★★★)"
-section: "Sleep"
-order: 29
+section: "Unit 2 · Sleep"
+order: 41
 ---
 
 ## Overview Table

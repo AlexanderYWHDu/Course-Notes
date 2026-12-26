@@ -1,7 +1,7 @@
 ---
 title: "Unit 3 · Emotion, personality and social behavior"
-section: "Unit reviews"
-order: 3
+section: "Unit 3"
+order: 110
 ---
 
 ## 1. Emotions (Modules 36-38)

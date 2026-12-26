@@ -1,7 +1,7 @@
 ---
 title: "Operant Conditioning Practice (10 questions)"
-section: "Operant conditioning"
-order: 42
+section: "Unit 2 · Operant conditioning"
+order: 73
 ---
 
 ## Related Concepts

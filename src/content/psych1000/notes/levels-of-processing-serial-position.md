@@ -1,7 +1,7 @@
 ---
 title: "Levels of Processing & Serial Position (★★★)"
-section: "Storage and retrieval"
-order: 48
+section: "Unit 2 · Storage and retrieval"
+order: 90
 ---
 
 ## Overview Table
