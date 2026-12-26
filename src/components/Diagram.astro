@@ -3,6 +3,8 @@ const {kind} = Astro.props
 const range = (n:number) => Array.from({length:n},(_,i)=>i)
 const layers = [3,5,4,2].map((count,i)=>range(count).map(j=>({x:14+i*34,y:54+(j-(count-1)/2)*21})))
 const tree = [1,2,4,8].map((count,i)=>range(count).map(j=>({x:66+(j-(count-1)/2)*(120/count),y:16+i*25})))
+const heap = tree.slice(0,3).map((row,i)=>row.map(p=>({x:p.x,y:14+i*27})))
+const wave = (x:number) => 74-x*.42-Math.sin((x-14)/13.5)*15
 const y = (x:number) => 88-72*Math.exp(-((x-67)**2)/750)
 ---
 <svg class="diagram" viewBox="0 0 132 108" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
@@ -60,4 +62,51 @@ const y = (x:number) => 88-72*Math.exp(-((x-67)**2)/750)
     <path d="M14 10V92H126M18 83L119 19"/>
     {range(25).map(i=><circle cx={21+i*4} cy={79-i*2.4+Math.sin(i*21)*14+Math.cos(i*8)*9} r="2.6" stroke="none" fill="currentColor"/>)}
   </>}
+  {kind==='heap' && <>
+    {heap.slice(1).map((row,i)=>row.map((p,j)=><line x1={p.x} y1={p.y} x2={heap[i][j>>1].x} y2={heap[i][j>>1].y} stroke-width={j===0?2.6:1.6}/>))}
+    {heap.flat().map((p,i)=><circle cx={p.x} cy={p.y} r="8" fill={[0,1,3].includes(i)?'currentColor':'var(--panel)'} stroke-width="2"/>)}
+    {range(7).map(i=><rect x={10+i*16} y="86" width="16" height="16" fill="currentColor" fill-opacity={[0,1,3].includes(i)?.55:.07}/>)}
+  </>}
+  {kind==='matrix' && <>
+    <path d="M32 8H18V100H32M100 8H114V100H100" stroke-width="2.6"/>
+    {range(9).map(i=>{
+      const cx = 39+i%3*27, cy = 27+Math.floor(i/3)*27
+      return i%4===0 ? <rect x={cx-9} y={cy-9} width="18" height="18" rx="4" fill="currentColor" fill-opacity=".28" stroke-width="2"/> : <circle cx={cx} cy={cy} r="3.4" fill="currentColor" stroke="none" opacity=".6"/>
+    })}
+  </>}
+  {kind==='numbers' && <>
+    {[[62,47],[48,36],[34,25],[19,14]].map(([rx,ry])=><ellipse cx={4+rx} cy="54" rx={rx} ry={ry} fill="currentColor" fill-opacity=".07" stroke-width="2"/>)}
+    <g font-family="Georgia,serif" font-size="17" font-weight="700" stroke="none" fill="currentColor" text-anchor="middle">
+      {[['N',23],['Z',57],['Q',86],['R',114]].map(([t,x])=><text x={x} y="60">{t}</text>)}
+    </g>
+  </>}
+  {kind==='intervals' && <g stroke-linecap="round">
+    <path d="M66 5V103" stroke-dasharray="3 4"/>
+    {[[60,24],[74,20],[53,26],[97,19],[69,23],[58,18],[77,25]].map(([x,d],i)=><g opacity={i===3?1:.68} stroke-width={i===3?3.2:2}>
+      <path d={'M'+(x-d)+' '+(12+i*14)+'H'+(x+d)}/>
+      <circle cx={x} cy={12+i*14} r="3.6" fill={i===3?'var(--panel)':'currentColor'}/>
+    </g>)}
+  </g>}
+  {kind==='market' && <g stroke-linecap="round">
+    <path d="M27 24Q43 46 66 54H27Z" fill="currentColor" fill-opacity=".22" stroke="none"/>
+    <path d="M27 84Q43 63 66 54H27Z" fill="currentColor" fill-opacity=".09" stroke="none"/>
+    <path d="M18 8V96H124" stroke-width="2"/>
+    <path d="M18 54H66V96" stroke-dasharray="3 4"/>
+    <path d="M27 24Q43 46 66 54T114 80M27 84Q43 63 66 54T114 18" stroke-width="2.6"/>
+    <circle cx="66" cy="54" r="5" fill="var(--panel)" stroke-width="2.4"/>
+  </g>}
+  {kind==='cycle' && <g stroke-linecap="round">
+    {[36,121].map(x=><rect x={x===121?113:x} y="10" width={x===121?13:42} height="84" fill="currentColor" fill-opacity=".09" stroke="none"/>)}
+    <path d="M8 8V96H126" stroke-width="2"/>
+    <path d="M12 69L124 22" stroke-dasharray="3 4"/>
+    <polyline points={range(113).map(i=>(i+12)+','+wave(i+12)).join(' ')} stroke-width="2.7"/>
+    {[35,77.6].map(x=><circle cx={x} cy={wave(x)} r="4" fill="var(--panel)" stroke-width="2.2"/>)}
+  </g>}
+  {kind==='scales' && <g stroke-linecap="round" stroke-width="2.3">
+    <path d="M66 18V96M46 98H86M24 35L108 13"/>
+    <circle cx="66" cy="24" r="5" fill="var(--panel)"/>
+    <path d="M24 35L9 72H39ZM108 13L93 50H123Z" stroke-width="1.6"/>
+    <path d="M7 72H41Q38 86 24 86T7 72Z" fill="currentColor" fill-opacity=".3"/>
+    <path d="M91 50H125Q122 64 108 64T91 50Z" fill="currentColor" fill-opacity=".08"/>
+  </g>}
 </svg>

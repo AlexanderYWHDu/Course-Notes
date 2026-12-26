@@ -14,7 +14,14 @@ test('semester labels and detailed calendars are published without private files
     psych1000: ['Spring 2026','Statistical Reasoning in Everyday Life','55.1–55.3','Prosocial Relations'],
     ling1600: ['Fall 2026','Chapter 7, Pragmatics','HW 10 due Friday'],
     sds4010: ['Fall 2026','978-1886529236','Dirichlet distributions','Dec 14'],
-    ese4170: ['Fall 2026','29 · Module 9','HW 5 due','Quiz 8']
+    ese4170: ['Fall 2026','29 · Module 9','HW 5 due','Quiz 8'],
+    cse2407: ['Spring 2026','Master Theorem','Exam 2, Wednesday, March 25','KC 8.3'],
+    math3300: ['Spring 2026','4.5, 4.6, 4.8, 5.9','Midterm 2, Apr 10','7.4 and final review'],
+    math3010: ['Fall 2026','Martin Liebeck','Friday, December 11'],
+    sds3020: ['Spring 2026','978-0321852991','Independent and paired samples tests'],
+    econ1501: ['Fall 2025','9781265399672','The Economics of Information','Monday, November 3'],
+    econ1502: ['Fall 2025','9781319434281','Chapters 18, 19, 20','Fiscal policy'],
+    soc2060: ['Spring 2026','Halfway Home','Lessons from Gideon','Final paper due']
   }
   const home = read('dist/index.html')
   for (const [slug,[term,...readings]] of Object.entries(courses)) {
@@ -23,7 +30,7 @@ test('semester labels and detailed calendars are published without private files
     assert.ok(home.split('data-slug="'+slug+'"')[1].split('</article>')[0].includes(term),slug)
     const page = read('dist/courses/'+slug+'/index.html')
     assert.ok(page.includes(term) && page.includes('class="calendar-link"'),slug)
-    assert.equal((page.match(/<strong>Professor: [^<]+<\/strong>/g) ?? []).length, slug==='psych1000' ? 2 : 1, slug)
+    assert.equal((page.match(/<strong>Professor: [^<]+<\/strong>/g) ?? []).length, ['psych1000','sds3020'].includes(slug) ? 2 : 1, slug)
     assert.doesNotMatch(page,/Sample material|zoom\.us|[\w.+-]+@\w+\.edu/i)
     for (const text of readings) assert.ok(item.text.includes(text),text)
     for (const note of item.notes) assert.ok(read(join('dist',note.url,'index.html')).includes(term),note.url)

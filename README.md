@@ -30,7 +30,7 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分。art 可选 network、bell、tree、cube、sets、scatter。
 
-用 `category: Foundational`、`category: Upper-level` 或 `category: Humanities & social sciences` 指定课程分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
+用 `category: Foundational`、`category: Upper-level` 或 `category: Humanities & social sciences` 指定课程分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language、heap、matrix、numbers、intervals、market、cycle、scales 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
 
 大纲中的教师信息统一写作 `**Professor: 姓名**`。笔记可用 `section` 分组，组内按 `order` 排序。`section` 写成 `Unit 2 · Sleep` 这种“前缀 · 名称”时，前缀相同的分组会在侧栏归到同一个小标题下。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。[ESE 4170](src/content/ese4170/notes/module-guide.md) 按 9 个模块组织 16 篇笔记，另附计算指南及自测题。
 

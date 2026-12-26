@@ -18,7 +18,7 @@ const guides = defineCollection({
     notesHeading: z.string().optional(),
     category: z.union([category, z.array(category).min(1)]).transform(value => [value].flat()),
     term: z.string().regex(/^(Spring|Summer|Fall|Winter) \d{4}$/),
-    art: z.enum(['network','bell','tree','cube','sets','scatter','brain','plato','mind','language']).default('network')
+    art: z.enum(['network','bell','tree','cube','sets','scatter','brain','plato','mind','language','heap','matrix','numbers','intervals','market','cycle','scales']).default('network')
   })
 })
 const notes = defineCollection({
