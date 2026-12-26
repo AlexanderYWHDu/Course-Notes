@@ -150,6 +150,8 @@ function update() {
     : notes ? plural(notes, 'result') + ' in ' + total : total
   status.classList.toggle('sr', !searching)
   failed = false
+  const vacant = category.value && !cards.some(c => c.dataset.category?.split('|').includes(category.value))
+  document.querySelector('#empty h2')!.textContent = vacant ? 'No courses in ' + category.value + ' yet' : 'No matching courses'
   document.querySelector<HTMLElement>('#empty')!.hidden = !!ranked.length || (savedOnly && !available) || (searching && !index.size && !!loading)
   const unsaved = document.querySelector<HTMLElement>('#unsaved')
   if (unsaved) unsaved.hidden = !!available

@@ -4,13 +4,13 @@ import Icon from './Icon.astro'
 import Save from './Save.astro'
 import Diagram from './Diagram.astro'
 import {library} from '../lib/library'
+import {categories} from '../lib/categories'
 const {saved=false} = Astro.props
 const first = ['CSE', 'ESE', 'MATH', 'SDS']
 const all = await library()
 const present = [...new Set(all.map(c => c.dept))].sort()
 const depts = [...first.filter(d => present.includes(d)), ...present.filter(d => !first.includes(d))]
 const courses = depts.flatMap(d => all.filter(c => c.dept === d))
-const categories = [...new Set(courses.flatMap(c => c.category))].sort().reverse()
 const title = saved ? 'Saved courses' : 'Course Notes'
 const intro = saved ? 'Your bookmarks on this browser.' : 'My notes and syllabi from WashU courses in CSE and ESE, as well as fundamental math and statistics courses and interesting humanities and social science classes.'
 ---

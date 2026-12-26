@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { categories } from './lib/categories'
 
 const base = './src/content'
 const common = z.object({
@@ -9,7 +10,7 @@ const common = z.object({
   sample: z.boolean().default(false),
   draft: z.boolean().default(false)
 })
-const category = z.enum(['Foundational', 'Upper-level', 'Humanities & social sciences'])
+const category = z.enum(categories)
 const guides = defineCollection({
   loader: glob({ base, pattern: '*/guide.md' }),
   schema: common.extend({

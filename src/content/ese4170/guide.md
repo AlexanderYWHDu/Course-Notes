@@ -4,7 +4,7 @@ title: Introduction to Machine Learning and Pattern Classification
 term: Fall 2026
 order: 1
 art: network
-category: Upper-level
+category: [Upper-level, Machine Learning]
 summary: "In person · 9 modules · 3 Python programming sessions"
 ---
 

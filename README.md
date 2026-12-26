@@ -30,7 +30,7 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 复制 [课程指南](src/content/ese4170/guide.md) 到 `src/content/ese3510/guide.md` 这样的新目录。课程目录名决定网址和收藏标识。调整 code、title、summary 和 order，替换正文与关联课程。院系取自课程代码空格前的部分，同一院系共用一种颜色，新院系的颜色加在 [site.css](src/styles/site.css) 的 `data-dept` 规则里，没加时显示灰蓝色。首页先列 CSE、ESE、MATH、SDS，其余院系按字母排列，院系内按 `order` 排序。art 可选 network、bell、tree、cube、sets、scatter。
 
-用 `category: Foundational`、`category: Upper-level` 或 `category: Humanities & social sciences` 指定课程分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language、heap、matrix、numbers、intervals、market、cycle、scales 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
+用 `category` 指定课程分类，可选值和菜单顺序在 [categories.ts](src/lib/categories.ts) 里，暂时没有课程的分类也会显示。一门课可以同时填写几类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language、heap、matrix、numbers、intervals、market、cycle、scales 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
 
 [学期页面](src/pages/semesters.astro) 按 `term` 自动列出所有课程。还没有大纲的课程写在 [semesters.ts](src/lib/semesters.ts) 的 `unpublished` 里，页面上不带链接，添加同代码的大纲后自动换成链接。
 
