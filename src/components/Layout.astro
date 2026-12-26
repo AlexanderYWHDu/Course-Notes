@@ -25,9 +25,10 @@ const path = Astro.url.pathname
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header><div class="wrap bar">
-      <a class="brand" href="/"><img src="/folio.svg" width="36" height="36" alt=""/>Folio</a>
+      <a class="brand" href="/"><img src="/folio.svg" width="36" height="36" alt=""/><span>Folio</span></a>
       <nav aria-label="Main">
         <a href="/" aria-current={path === '/' || path.startsWith('/courses/') ? 'page' : undefined}>Courses</a>
+        <a href="/semesters/" aria-current={path === '/semesters/' ? 'page' : undefined}>Semesters</a>
         <a href="/saved/" aria-current={path === '/saved/' ? 'page' : undefined}><Icon name="Bookmark" size={17}/>Saved</a>
         <a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a>
       </nav>

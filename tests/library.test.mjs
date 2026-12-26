@@ -85,6 +85,18 @@ test('PHIL 1040 links each reflection from the assigned reading in class order',
   }
 })
 
+test('semesters lists every course once under its term and links only published ones', () => {
+  const page = read('dist/semesters/index.html')
+  const sections = Object.fromEntries(page.split('<section').slice(1).map(s => [s.match(/<h2[^>]*>([^<]+)/)[1], s]))
+  assert.deepEqual(Object.keys(sections), ['Fall 2026','Spring 2026','Fall 2025'])
+  for (const course of index) {
+    assert.ok(sections[course.term].includes('href="'+course.url+'"'), course.code)
+    assert.equal(page.split('>'+course.code+'<').length, 2, course.code)
+  }
+  for (const code of ['CSE 1301','CWP 1508','MATH 2130']) assert.ok(sections['Fall 2025'].includes('>'+code+'<'), code)
+  assert.equal(page.match(/href="\/courses\//g).length, index.length)
+})
+
 test('every indexed course and note has a page', () => {
   assert.ok(index.length)
   for (const course of index) {

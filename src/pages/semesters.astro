@@ -1,0 +1,54 @@
+---
+import Layout from '../components/Layout.astro'
+import Icon from '../components/Icon.astro'
+import {semesters} from '../lib/semesters'
+const terms = await semesters()
+---
+<Layout title="Semesters" description="The courses I’ve taken at WashU, semester by semester.">
+  <div class="semesters">
+    <h1>Semesters</h1>
+    <p class="lead">The courses I’ve taken at WashU. Linked courses have a syllabus or notes here.</p>
+    {terms.map(({term, courses}) => (
+      <section>
+        <h2>{term}</h2>
+        <ul>
+          {courses.map(({code, title, url, art, notes}) => {
+            const Row = url ? 'a' : 'div'
+            return <li data-art={art}><Row class="row" href={url}>
+              <span class="code">{code}</span>
+              <span class="name">{title}</span>
+              {url && <small>{notes?.length ? notes.length + (notes.length === 1 ? ' note' : ' notes') : 'Syllabus'}</small>}
+              {url && <Icon name="ChevronRight" size={17}/>}
+            </Row></li>
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .semesters{max-width:900px;margin:60px auto}
+  h1{font-size:clamp(2.4rem,4vw,3rem)}
+  .lead{margin-bottom:36px}
+  section{display:grid;grid-template-columns:10rem 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.4rem;padding-top:9px}
+  ul{list-style:none;margin:0;padding:0;min-width:0}
+  .row{display:grid;grid-template-columns:6.6rem 1fr auto 17px;align-items:center;gap:14px;padding:9px 12px;border-radius:10px}
+  a.row:hover{background:var(--hover)}
+  .code{justify-self:start}
+  .name{font-weight:550;line-height:1.4}
+  div.row .name{font-weight:400;color:var(--quiet)}
+  li:not([data-art]) .code{color:var(--quiet);background:var(--hover)}
+  small{font-size:.88rem;color:var(--quiet);white-space:nowrap}
+  .row :global(.icon){color:var(--quiet)}
+  @media(max-width:760px){
+    .semesters{margin:36px auto}
+    section{grid-template-columns:1fr;gap:8px}
+    .row{padding-inline:0}
+  }
+  @media(max-width:470px){
+    .row{grid-template-columns:1fr auto 17px;gap:5px 10px;padding-block:11px}
+    .name{grid-column:1/-1;grid-row:2}
+  }
+</style>
