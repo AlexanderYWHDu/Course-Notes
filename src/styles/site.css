@@ -56,16 +56,16 @@ kbd{font:500 .9rem/1.5 monospace;border:1px solid var(--line);padding:0 8px;bord
 .switch button[aria-pressed=true]{background:var(--hover);color:var(--blue)}
 .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 [data-dept]{--accent:#53647a;--color:var(--accent)}
-[data-dept=CSE]{--accent:#4b55b8}
-[data-dept=ESE]{--accent:#1f66ad}
-[data-dept=MATH]{--accent:#7b4fb0}
-[data-dept=SDS]{--accent:#007d6c}
-[data-dept=ECON]{--accent:#8a6410}
-[data-dept=LING]{--accent:#a03f65}
-[data-dept=PHIL]{--accent:#9d5224}
-[data-dept=PSYCH]{--accent:#8a4596}
-[data-dept=SOC]{--accent:#4c7a35}
-[data-theme=dark] [data-dept]{--color:color-mix(in srgb,var(--accent),white 54%)}
+[data-dept=CSE]{--accent:#1d5fc4}
+[data-dept=ESE]{--accent:#ad4508}
+[data-dept=MATH]{--accent:#7a3fb8}
+[data-dept=SDS]{--accent:#007063}
+[data-dept=ECON]{--accent:#7c5f0d}
+[data-dept=LING]{--accent:#b0354e}
+[data-dept=PHIL]{--accent:#75594a}
+[data-dept=PSYCH]{--accent:#a3347f}
+[data-dept=SOC]{--accent:#526a20}
+[data-theme=dark] [data-dept]{--color:color-mix(in srgb,var(--accent),white 45%)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;position:relative;padding:24px;display:flex;flex-direction:column;align-items:start;min-height:213px;box-shadow:0 2px 4px #20365904;transition:border-color .18s,box-shadow .18s}
 .card:hover{border-color:color-mix(in srgb,var(--color) 50%,var(--line));box-shadow:0 5px 15px #223e6010}
 .code{font-size:.84rem;letter-spacing:.015em;color:var(--color);background:color-mix(in srgb,var(--color) 10%,transparent);font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap}
