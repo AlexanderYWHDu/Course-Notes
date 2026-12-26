@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css'
 import Layout from '../../../components/Layout.astro'
 import Save from '../../../components/Save.astro'
 import Icon from '../../../components/Icon.astro'
+import Diagram from '../../../components/Diagram.astro'
 import {library, type Course} from '../../../lib/library'
 
 export async function getStaticPaths() {
@@ -21,73 +22,151 @@ const items = [overview, ...c.notes]
 const current = items.findIndex(i => i.url === Astro.url.pathname)
 const next = items[current+1]
 const previous = items[current-1]
-const groups = [...new Set(c.notes.map(n=>n.section))].map(section=>({
-  section, notes:c.notes.filter(n=>n.section===section)
+
+// Sections that share a prefix, such as "Unit 2 · Sleep", sit under one "Unit 2" label.
+const sections = [...new Set(c.notes.map(n=>n.section))]
+const prefix = (section:string) => section.split(' · ')[0]
+const shared = (section:string) => sections.filter(s => prefix(s) === prefix(section)).length > 1
+const groups = sections.map((section,i) => ({
+  section,
+  label: shared(section) ? section.slice(prefix(section).length + 3) : section,
+  parent: shared(section) && (!i || prefix(sections[i-1]) !== prefix(section)) ? prefix(section) : undefined,
+  nested: shared(section),
+  notes: c.notes.filter(n=>n.section===section)
 }))
 const compact = groups.length > 1
-const clean = (label:string) => label.replace(/ \(★+\)$/,'').replace(/^PSYCH1000 Unit 2 (— )?/,'')
-const contents = headings.filter(h => h.depth === 2)
+
+const contents = headings.filter(h => h.depth === 2).map(h => ({...h, children: [] as typeof headings}))
+let last = -1
+for (const h of headings) {
+  if (h.depth === 2) last++
+  else if (h.depth === 3 && last >= 0) contents[last].children.push(h)
+}
 const calendar = contents.find(h=>h.text.includes('calendar'))
-const detailed = note?.section === 'Unit reviews'
+const notesHeading = c.notesHeading ?? (compact ? 'Study notes and practice' : 'Lecture notes')
+if (!note && c.notes.length) contents.push({depth:2, slug:'course-notes', text:notesHeading, children:[]})
+const hasContents = contents.length > 1
 ---
 <Layout title={title + ' · ' + c.code} description={note ? note.title + ' · ' + c.title : c.summary}>
   <div class="reader" data-art={c.art}>
     <aside>
       <a class="back" href="/"><Icon name="ChevronLeft" size={16}/>All courses</a>
-      <div class="course-label"><span class="code">{c.code}</span><span class="term">{c.term}</span><Save course={c}/></div>
+      <div class="course-label"><span class="code">{c.code}</span><Save course={c}/></div>
       <strong>{c.title}</strong>
+      <span class="term">{c.term}</span>
       <nav class:list={{compact}} aria-label="In this course">
-        <a href={c.url} aria-current={!note?'page':undefined}><Icon name="BookOpen" size={17}/>{overview.title}</a>
+        <a href={c.url} aria-current={!note?'page':undefined}>{overview.title}</a>
         {compact ? (
           <div class="sections">
-            {groups.map(({section,notes},i) => (
-              <details open={note ? note.section===section : i===0}>
-                <summary>{section}<small>{notes.length}</small></summary>
-                {notes.map(n => <a href={n.url} aria-current={n.url===note?.url?'page':undefined}>{clean(n.title)}</a>)}
-              </details>
+            {groups.map(({section,label,parent,nested,notes},i) => (
+              <>
+                {parent && <p>{parent}</p>}
+                <details class:list={{nested}} open={note ? note.section===section : i===0}>
+                  <summary><span>{label}</span><small>{notes.length}</small></summary>
+                  {notes.map(n => <a href={n.url} aria-current={n.url===note?.url?'page':undefined}>{n.title}</a>)}
+                </details>
+              </>
             ))}
           </div>
         ) : c.notes.map(n=>(
-          <a href={n.url} aria-current={n.url===note?.url?'page':undefined}><Icon name="FileText" size={17}/>{n.title}</a>
+          <a href={n.url} aria-current={n.url===note?.url?'page':undefined}>{n.title}</a>
         ))}
         {compact && <select class="jump" aria-label="Jump to a note">
           <option value="">Choose a note</option>
           {groups.map(g=><optgroup label={g.section}>
-            {g.notes.map(n=><option selected={n.url===note?.url} value={n.url}>{clean(n.title)}</option>)}
+            {g.notes.map(n=><option selected={n.url===note?.url} value={n.url}>{n.title}</option>)}
           </optgroup>)}
         </select>}
       </nav>
     </aside>
+    {hasContents && <nav class="toc" id="page-contents" popover aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        {contents.map(h => <li>
+          <a href={'#'+h.slug}>{h.text}</a>
+          {h.children.length>0 && <ol>{h.children.map(s => <li><a href={'#'+s.slug}>{s.text}</a></li>)}</ol>}
+        </li>)}
+      </ol>
+    </nav>}
     <article class:list={['prose', {syllabus: !note}]}>
-      <h1>{clean(title)}</h1>
-      {!note && <p class="lead">{c.term} · {c.summary}</p>}
-      {!note && calendar && <a class="calendar-link" href={'#'+calendar.slug}><Icon name="BookOpen" size={17}/>{calendar.text}</a>}
-      {contents.length>=4 && <details class="contents">
-        <summary>On this page</summary>
-        <nav aria-label="On this page">
-          {headings.filter(h => h.depth===2 || detailed).map(h=>(
-            <a class:list={{subtopic:h.depth>2}} href={'#'+h.slug}>{h.text}</a>
-          ))}
-        </nav>
-      </details>}
+      {note ? <h1>{title}</h1> : <div class="course-head">
+        <div>
+          <h1>{title}</h1>
+          <p class="lead">{c.term} · {c.summary}</p>
+          {calendar && <a class="calendar-link" href={'#'+calendar.slug}><Icon name="CalendarDays" size={17}/>{calendar.text}</a>}
+        </div>
+        <Diagram kind={c.art}/>
+      </div>}
       <Content/>
       {!note && c.notes.length>0 && <section class="directory" id="course-notes">
-        <h2>{c.notesHeading ?? (compact?'Study notes and practice':'Lecture notes')}</h2>
+        <h2>{notesHeading}</h2>
         {compact ? groups.map(g=><details>
-          <summary>{g.section} ({g.notes.length})</summary>
-          <ul>{g.notes.map(n => <li><a href={n.url}>{clean(n.title)}</a></li>)}</ul>
+          <summary><span>{g.section}</span><small>{g.notes.length}</small></summary>
+          <ul>{g.notes.map(n => <li><a href={n.url}>{n.title}</a></li>)}</ul>
         </details>) : <ol>{c.notes.map(n => <li><a href={n.url}>{n.title}</a></li>)}</ol>}
       </section>}
       {(note ? note.entry.data.sample : c.sample) && <p class="notice">Sample material · <a href="/about/">About these notes</a></p>}
-      {(previous || next) && <div class="pager">
-        {previous && <a href={previous.url}><small>Previous</small>{clean(previous.title)}</a>}
-        {next && <a class="next" href={next.url}><small>Next</small>{clean(next.title)}</a>}
-      </div>}
-      {contents.length>=4 && <a href="#main" class="back-top">Back to contents</a>}
+      {(previous || next) && <nav class="pager" aria-label="Previous and next">
+        {previous && <a href={previous.url}><small>Previous</small>{previous.title}</a>}
+        {next && <a class="next" href={next.url}><small>Next</small>{next.title}</a>}
+      </nav>}
     </article>
+    {hasContents && <button class="toc-open" popovertarget="page-contents"><Icon name="List" size={18}/>On this page</button>}
   </div>
 </Layout>
 <script>
   const jump = document.querySelector<HTMLSelectElement>('.jump')
   if (jump) jump.onchange = () => { if (jump.value) location.assign(jump.value) }
+
+  const aside = document.querySelector('aside')!, here = aside.querySelector('details [aria-current]')
+  if (here && here.getBoundingClientRect().bottom > aside.getBoundingClientRect().bottom - 40)
+    aside.scrollTop = here.getBoundingClientRect().top - aside.getBoundingClientRect().top - aside.clientHeight / 2
+
+  // Mark the section being read, and keep it in view inside a long contents list.
+  const toc = document.querySelector<HTMLElement>('.toc')
+  if (toc) {
+    const entries = [...toc.querySelectorAll('a')].map(link => ({
+      link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))!
+    })).filter(e => e.heading)
+    let active:HTMLAnchorElement | undefined
+    let queued = false
+    const reveal = () => {
+      if (!active) return
+      const link = active.getBoundingClientRect(), box = toc.getBoundingClientRect()
+      if (link.top < box.top + 40 || link.bottom > box.bottom - 40) toc.scrollTop += link.top - box.top - box.height / 3
+    }
+    const mark = () => {
+      queued = false
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+      const now = atEnd && scrollY > 0 ? entries.at(-1) : entries.findLast(e => e.heading.getBoundingClientRect().top < 130)
+      if (now?.link === active) return
+      active?.removeAttribute('aria-current')
+      toc.querySelector('li.open')?.classList.remove('open')
+      active = now?.link
+      active?.setAttribute('aria-current', 'true')
+      active?.closest('.toc > ol > li')?.classList.add('open')
+      reveal()
+    }
+    addEventListener('scroll', () => {
+      if (!queued) requestAnimationFrame(mark)
+      queued = true
+    }, {passive: true})
+    toc.addEventListener('click', e => {
+      if ((e.target as HTMLElement).closest('a') && toc.matches(':popover-open')) toc.hidePopover()
+    })
+    toc.addEventListener('toggle', reveal)
+    matchMedia('(min-width:1200px)').addEventListener('change', () => {
+      if (toc.matches(':popover-open')) toc.hidePopover()
+    })
+    mark()
+  }
+
+  // Fade the edge of a table or formula while more of it can be scrolled into view.
+  const wide = document.querySelectorAll<HTMLElement>('.prose table, .prose .katex-display')
+  const fade = (el:HTMLElement) => el.classList.toggle('more', el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  const watch = new ResizeObserver(changes => changes.forEach(c => fade(c.target as HTMLElement)))
+  for (const el of wide) {
+    watch.observe(el)
+    el.addEventListener('scroll', () => fade(el), {passive: true})
+  }
 </script>

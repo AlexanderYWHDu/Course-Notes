@@ -7,6 +7,11 @@ function compare(a: {data: {order: number}, id:string}, b: typeof a) {
   return a.data.order - b.data.order || a.id.localeCompare(b.id)
 }
 
+// ★ marks exam priority in the source files. Pages and search show the plain title.
+function clean(title: string) {
+  return title.replace(/ \(★+\)$/, '')
+}
+
 export async function library() {
   const [guides, notes] = await Promise.all([getCollection('guides'), getCollection('notes')])
   const codes = new Set<string>()
@@ -22,7 +27,7 @@ export async function library() {
     return {
       ...guide.data, guide, slug, url, dept: code.split(' ')[0],
       notes: notes.filter(n => !n.data.draft && folder(n) === slug).sort(compare).map(entry => ({
-        entry, title: entry.data.title, section: entry.data.section, url: url + entry.id.split('/').pop() + '/'
+        entry, title: clean(entry.data.title), section: entry.data.section, url: url + entry.id.split('/').pop() + '/'
       }))
     }
   })

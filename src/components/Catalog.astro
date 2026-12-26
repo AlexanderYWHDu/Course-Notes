@@ -36,7 +36,7 @@ const intro = saved ? 'Your bookmarks on this browser.' : 'My notes and syllabi 
       <button data-view-mode="list" aria-label="List view" title="List view"><Icon name="List" size={20}/></button>
     </div>
   </div>
-  <p class="sr" aria-live="polite" id="count"></p>
+  <p class="sr" role="status" id="count"></p>
   <div class="catalog" data-saved={saved?'yes':'no'}>
     {courses.map(c => (
       <article class="card" data-slug={c.slug} data-art={c.art} data-dept={c.dept} data-category={c.category.join('|')} hidden={saved}>

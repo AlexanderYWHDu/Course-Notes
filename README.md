@@ -32,7 +32,7 @@ A first step uses $w_1 = w_0 - \eta \nabla L(w_0)$.
 
 用 `category: Foundational`、`category: Upper-level` 或 `category: Humanities & social sciences` 指定课程分类，也可以同时填写两类，见 [PHIL 3100](src/content/phil3100/guide.md)。图示另有 brain、plato、mind、language 可选。用必填字段 `term: Fall 2026` 标注修读学期。课程大纲用二级标题 `Reading calendar` 或 `Course calendar` 标记课表入口，只有大纲的课程无需创建 notes 文件夹。原始资料和脱敏 PDF 仅保存在本地 `private/` 下，不放入公开站点。
 
-大纲中的教师信息统一写作 `**Professor: 姓名**`。笔记可用 `section` 分组，组内按 `order` 排序。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。[ESE 4170](src/content/ese4170/notes/module-guide.md) 按 9 个模块组织 16 篇笔记，另附计算指南及自测题。
+大纲中的教师信息统一写作 `**Professor: 姓名**`。笔记可用 `section` 分组，组内按 `order` 排序。`section` 写成 `Unit 2 · Sleep` 这种“前缀 · 名称”时，前缀相同的分组会在侧栏归到同一个小标题下。长文由 Markdown 标题生成页内目录，参考 [PSYCH 1000](src/content/psych1000/guide.md)。[SDS 4010](src/content/sds4010/notes/lecture-map.md) 的 18 章笔记另附 40 讲索引。[ESE 4170](src/content/ese4170/notes/module-guide.md) 按 9 个模块组织 16 篇笔记，另附计算指南及自测题。
 
 **仓库公开。** draft 只隐藏网页和搜索条目，GitHub 仍能看到已提交的源文件。个人草稿可以放在已忽略的 `private/` 下。public 里的文件会全部发布。
 
